@@ -1,0 +1,4183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <title>MovieVerse — Moviesverse - Every story. One verse.</title>
+  <meta name="description" content="Moviesverse - Every story. One verse. Discover and watch 50 global movies across Nollywood, Hollywood, Bollywood, K-Drama, UK Cinema, and Animation with offline downloads." />
+  <meta property="og:title" content="MovieVerse — Moviesverse - Every story. One verse." />
+  <meta property="og:description" content="Moviesverse - Every story. One verse. Stream global stories, save films offline, react with friends, and unlock ad-free Early Access." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="/src/assets/images/movieverse_app_icon_1797681183974.jpg" />
+  <meta name="twitter:image" content="/src/assets/images/movieverse_app_icon_1797681183974.jpg" />
+  <link rel="icon" type="image/jpeg" href="/src/assets/images/movieverse_app_icon_1797681183974.jpg" />
+  <link rel="apple-touch-icon" href="/src/assets/images/movieverse_app_icon_1797681183974.jpg" />
+  <link rel="manifest" id="mvManifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       MOVIEVERSE — DESIGN TOKENS & BASE RESET
+       Moviesverse - Every story. One verse.
+       60-30-10 Obsidian Cinema Palette + Brushed Gold Premium Accent
+       ===================================================================== */
+    :root {
+      --bg: #070709;
+      --surface-1: #0f1014;
+      --surface-2: #16181f;
+      --surface-3: #1e2029;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f4f4f6;
+      --ink-muted: #a1a4b2;
+      --ink-dim: #737788;
+      --gold: #d9a741;
+      --gold-bright: #f0c869;
+      --gold-soft: rgba(217, 167, 65, 0.14);
+      --crimson: #e03c31;
+      --crimson-hover: #f04a3f;
+      --success: #34c77b;
+      --font-display: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --header-h: 62px;
+      --bottom-nav-h: 60px;
+      --container-pad: clamp(16px, 3.8vw, 48px);
+      --max-w: 1440px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: 0.006em;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+    }
+
+    h1, h2, h3, h4, p, ul, li, figure { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Hide scrollbar on horizontal rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle Offline Connectivity Bar */
+    .offline-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px var(--container-pad);
+      background: #1d160b;
+      border-bottom: 1px solid rgba(217, 167, 65, 0.3);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .offline-banner.show { display: flex; }
+
+    /* Referral Welcome Bar */
+    .ref-welcome {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px var(--container-pad);
+      background: linear-gradient(90deg, rgba(217,167,65,0.16), rgba(217,167,65,0.06));
+      border-bottom: 1px solid rgba(217, 167, 65, 0.28);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .ref-welcome.show { display: flex; }
+    .ref-welcome button {
+      color: var(--gold-bright);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Top Ad Banner ("Advertise Here") — non-sticky so mobile chrome stays <= 15% */
+    .top-ad-banner {
+      width: 100%;
+      background: #0b0c10;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.2s var(--ease);
+    }
+    .premium-active .top-ad-banner,
+    .premium-active .infeed-ad-wrap {
+      display: none !important;
+    }
+    .top-ad-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 9px var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .top-ad-copy {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .ad-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-ad-title {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-ad-cta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      padding: 5px 12px;
+      border: 1px solid rgba(217, 167, 65, 0.35);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .top-ad-cta:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    /* =====================================================================
+       TOP NAVIGATION — 3-ZONE CONTRACT
+       [Brand Wordmark] — [5 single-line nav links] — [Search + Primary CTA]
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(7, 7, 9, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      border: 1px solid rgba(217, 167, 65, 0.42);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .brand-accent { color: var(--gold); }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+    }
+    .nav-link {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.18s var(--ease);
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .nav-count {
+      margin-left: 5px;
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      background: transparent;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .btn-gold-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #e5b856 0%, #c89128 100%);
+      color: #120d02;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease), filter 0.16s var(--ease);
+    }
+    .btn-gold-sm:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold-sm:active { transform: translateY(0); }
+
+    @media (max-width: 480px) {
+      .btn-gold-sm .gold-label-long { display: none; }
+    }
+
+    /* Slide-down Search Bar */
+    .search-drawer {
+      display: none;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+    }
+    .search-drawer.open { display: block; }
+    .search-drawer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px var(--container-pad);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+    .search-field svg { color: var(--ink-dim); flex-shrink: 0; }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .search-input::placeholder { color: var(--ink-dim); }
+    .search-clear {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+    .search-clear:hover { color: var(--ink); }
+
+    /* =====================================================================
+       MOBILE BOTTOM NAVIGATION (Thumb Zone)
+       ===================================================================== */
+    .mobile-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 45;
+      height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(10, 10, 14, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    @media (min-width: 900px) {
+      .mobile-nav { display: none; }
+    }
+    .mobile-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      color: var(--ink-dim);
+      font-size: 10.5px;
+      font-weight: 500;
+      transition: color 0.16s var(--ease);
+    }
+    .mobile-tab.active { color: var(--gold-bright); }
+    .mobile-tab-count {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 17px);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0b0802;
+      background: var(--gold);
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       HERO SPOTLIGHT
+       ===================================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: clamp(460px, 68vh, 650px);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #070709;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      /* Scale slightly to seamlessly crop baked-in letterbox bars */
+      transform: scale(1.24);
+      filter: brightness(0.76) contrast(1.06);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(7,7,9,0.94) 0%, rgba(7,7,9,0.72) 42%, rgba(7,7,9,0.18) 100%),
+        linear-gradient(180deg, rgba(7,7,9,0.38) 0%, rgba(7,7,9,0.08) 42%, rgba(7,7,9,0.96) 94%, #070709 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(40px, 6vw, 72px) var(--container-pad) clamp(30px, 4.5vw, 52px);
+    }
+    .hero-slogan {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #d6d8e0;
+      margin-bottom: 16px;
+    }
+    .meta-sep { color: var(--ink-dim); user-select: none; }
+    .hero-synopsis {
+      max-width: 58ch;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #c6c9d4;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease), filter 0.16s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-play {
+      background: var(--ink);
+      color: #09090b;
+      padding: 0 24px;
+    }
+    .btn-play:hover { background: #ffffff; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-gold-lg {
+      background: linear-gradient(135deg, #f0c869 0%, #d9a741 55%, #b9821f 100%);
+      color: #140e02;
+      font-weight: 700;
+      padding: 0 24px;
+      box-shadow: 0 8px 28px rgba(217, 167, 65, 0.22);
+    }
+    .btn-gold-lg:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    /* =====================================================================
+       FILTER & SEARCH BAR (COUNTRY + GENRE)
+       ===================================================================== */
+    .main-shell {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 0 64px;
+    }
+
+    .filters-section {
+      padding: 18px var(--container-pad) 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .filter-group:last-child { margin-bottom: 0; }
+    .filter-label {
+      width: 68px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      letter-spacing: 0.02em;
+    }
+    .filter-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .filter-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-1);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .filter-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #09090c;
+      font-weight: 600;
+    }
+    .filter-btn.genre.active {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border-color: rgba(217, 167, 65, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      .filter-group { flex-direction: column; align-items: stretch; gap: 6px; }
+      .filter-label { width: auto; }
+      .filter-btn { min-height: 40px; }
+    }
+
+    /* Inline Quick Action Strip: Gold Premium + Invite Friends Progress */
+    .growth-strip {
+      margin: 22px var(--container-pad) 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px) {
+      .growth-strip { grid-template-columns: 1.05fr 1fr; }
+    }
+    .growth-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .growth-card.gold-card {
+      background: linear-gradient(145deg, rgba(217, 167, 65, 0.13) 0%, #111014 68%);
+      border-color: rgba(217, 167, 65, 0.32);
+    }
+    .growth-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+    .growth-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .progress-head strong { color: var(--gold-bright); font-weight: 600; }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-3);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c89128, #f0c869);
+      border-radius: 99px;
+      transition: width 0.35s var(--ease);
+    }
+    .growth-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       MOVIE ROWS, TOP 10 & POSTER CARDS
+       ===================================================================== */
+    .catalog-section {
+      margin-top: 34px;
+    }
+    .section-head {
+      padding: 0 var(--container-pad) 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-meta {
+      font-size: 12.5px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+    }
+
+    .row-wrap {
+      position: relative;
+    }
+    .movie-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 4px var(--container-pad) 12px;
+      scroll-padding-left: var(--container-pad);
+    }
+    .row-arrow {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 46px;
+      width: 44px;
+      z-index: 6;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      background: rgba(7, 7, 9, 0.72);
+      border: 0;
+      opacity: 0;
+      transition: opacity 0.18s var(--ease), background 0.18s var(--ease);
+    }
+    @media (min-width: 900px) {
+      .row-wrap:hover .row-arrow { opacity: 1; }
+      .row-arrow { display: flex; }
+    }
+    .row-arrow:hover { background: rgba(7, 7, 9, 0.92); }
+    .row-arrow.prev { left: 0; }
+    .row-arrow.next { right: 0; }
+
+    /* Standard Poster Card */
+    .movie-card {
+      flex: 0 0 clamp(148px, 16.2vw, 198px);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      position: relative;
+    }
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-2);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+    }
+    .movie-card:hover .poster-frame {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+    .poster-frame img,
+    .poster-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .poster-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.78) 100%);
+      pointer-events: none;
+    }
+    .poster-progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.22);
+    }
+    .poster-progress > span {
+      display: block;
+      height: 100%;
+      background: var(--crimson);
+    }
+    .poster-corner-note {
+      position: absolute;
+      top: 8px; left: 8px;
+      padding: 3px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      background: rgba(7, 7, 9, 0.8);
+      color: var(--gold-bright);
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .poster-corner-note.offline-saved {
+      color: #7ee3ad;
+    }
+    .poster-quick-actions {
+      position: absolute;
+      right: 8px;
+      bottom: 10px;
+      display: flex;
+      gap: 6px;
+      opacity: 0.94;
+    }
+    @media (hover: hover) {
+      .poster-quick-actions {
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+      }
+      .movie-card:hover .poster-quick-actions,
+      .movie-card:focus-within .poster-quick-actions {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .quick-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(10, 10, 14, 0.84);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+      transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .quick-ico:hover {
+      background: var(--ink);
+      color: #09090b;
+    }
+    .quick-ico.is-active {
+      background: var(--gold);
+      color: #140e02;
+      border-color: var(--gold);
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 2px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Top 10 Ranked Cards */
+    .top10-card {
+      flex: 0 0 clamp(192px, 21vw, 248px);
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      cursor: pointer;
+      scroll-snap-align: start;
+      position: relative;
+    }
+    .rank-num {
+      font-family: var(--font-display);
+      font-size: clamp(78px, 8.6vw, 118px);
+      font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: -0.06em;
+      color: #070709;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.34);
+      margin-right: -18px;
+      margin-bottom: 24px;
+      z-index: 0;
+      user-select: none;
+      flex-shrink: 0;
+      transition: -webkit-text-stroke-color 0.2s var(--ease);
+    }
+    .top10-card:hover .rank-num {
+      -webkit-text-stroke-color: var(--gold);
+    }
+    .top10-inner {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .top10-card:hover .poster-frame {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    /* In-Feed Ad Box (Google AdSense Slot) */
+    .infeed-ad-wrap {
+      margin: 34px var(--container-pad) 0;
+    }
+    .infeed-ad {
+      width: 100%;
+      background: var(--surface-1);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .infeed-ad-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .infeed-ad-left strong {
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .infeed-ad-left span {
+      font-size: 12.5px;
+      color: var(--ink-dim);
+    }
+
+    /* Responsive Catalog Grid (Search / Filtered / My List / My Downloads) */
+    .catalog-grid-wrap {
+      padding: 26px var(--container-pad) 0;
+    }
+    .view-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .view-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .view-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 14px;
+    }
+    @media (min-width: 600px) {
+      .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+    }
+    @media (min-width: 900px) {
+      .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1180px) {
+      .movie-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .movie-grid .movie-card { flex: none; width: 100%; }
+
+    /* Downloads Storage Meter */
+    .storage-panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .storage-metrics {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .storage-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .storage-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .storage-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      max-width: 44ch;
+      margin: 0 auto 20px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       MODALS (Movie Player & Details, Premium, Invite Friends, Advertiser)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+    }
+    .modal-sheet.narrow { max-width: 560px; }
+
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px -48px 0;
+      z-index: 12;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(10, 10, 14, 0.85);
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s var(--ease);
+    }
+    .modal-close:hover { background: var(--surface-3); }
+
+    /* Player Stage inside Movie Modal */
+    .player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .player-canvas {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090d;
+    }
+    .player-canvas img,
+    .player-canvas svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.62);
+      transition: transform 0.6s var(--ease), filter 0.3s var(--ease);
+    }
+    .player-stage.playing .player-canvas img,
+    .player-stage.playing .player-canvas svg {
+      animation: cinemaKenBurns 18s ease-in-out infinite alternate;
+      filter: brightness(0.5);
+    }
+    @keyframes cinemaKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.09) translate(-1.5%, -1%); }
+    }
+    .player-overlay-copy {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.62) 100%);
+      pointer-events: none;
+    }
+    .player-center-btn {
+      pointer-events: auto;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(244, 244, 246, 0.92);
+      color: #09090c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      transition: transform 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .player-center-btn:hover { transform: scale(1.06); background: #fff; }
+    .player-stage.playing .player-center-btn { opacity: 0; pointer-events: none; }
+    .player-stage.playing:hover .player-center-btn { opacity: 0.92; pointer-events: auto; }
+
+    .player-caption {
+      position: absolute;
+      left: 50%;
+      bottom: 62px;
+      transform: translateX(-50%);
+      max-width: 82%;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.25s var(--ease);
+      pointer-events: none;
+    }
+    .player-caption.show { opacity: 1; }
+
+    .player-controls {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 12px 16px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .scrub-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 99px;
+      cursor: pointer;
+      position: relative;
+    }
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--crimson);
+      border-radius: 99px;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #e4e6ed;
+    }
+    .ctrl-left, .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ctrl-btn {
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #f4f4f6;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.14); }
+    .ctrl-btn.on { color: var(--gold-bright); }
+
+    /* Movie Modal Body */
+    .modal-body {
+      padding: 24px clamp(18px, 3.2vw, 32px) 30px;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .modal-meta .early-note { color: var(--gold-bright); font-weight: 600; }
+    .modal-meta .offline-note { color: #7ee3ad; font-weight: 600; }
+    .modal-synopsis {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #d2d5df;
+      max-width: 68ch;
+      margin-bottom: 16px;
+    }
+    .credits-line {
+      font-size: 13px;
+      color: var(--ink-dim);
+      margin-bottom: 20px;
+    }
+    .credits-line strong { color: var(--ink-muted); font-weight: 600; }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Emoji Reactions */
+    .reactions-block {
+      margin-bottom: 24px;
+    }
+    .sub-heading {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .reaction-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .reaction-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--ink);
+      transition: transform 0.14s var(--ease), background 0.14s var(--ease), border-color 0.14s var(--ease);
+    }
+    .reaction-btn:hover { background: var(--surface-3); transform: translateY(-1px); }
+    .reaction-btn.reacted {
+      background: var(--gold-soft);
+      border-color: rgba(217, 167, 65, 0.5);
+      color: var(--gold-bright);
+    }
+    .reaction-count { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+    .reaction-btn.reacted .reaction-count { color: var(--gold-bright); }
+
+    /* Comments Thread */
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .comment-row-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .comment-row-top { grid-template-columns: 190px 1fr; }
+    }
+    .text-input, .text-area {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .text-input::placeholder, .text-area::placeholder { color: var(--ink-dim); }
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comment-item {
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+    .comment-author { font-weight: 700; color: var(--ink); }
+    .comment-time { color: var(--ink-dim); }
+    .comment-text { font-size: 14px; color: #d3d6df; line-height: 1.5; }
+
+    /* Premium Modal */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    @media (min-width: 520px) {
+      .plan-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .plan-option {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .plan-option:hover { background: var(--surface-3); }
+    .plan-option.selected {
+      background: linear-gradient(155deg, rgba(217, 167, 65, 0.18), var(--surface-2));
+      border-color: var(--gold);
+    }
+    .plan-region {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .plan-price small { font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+    .plan-methods { font-size: 12.5px; color: var(--ink-muted); }
+    .perks-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #d4d7e0;
+    }
+    .perk-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .perk-item svg { color: var(--gold-bright); flex-shrink: 0; }
+    .inline-notice {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(217, 167, 65, 0.12);
+      border: 1px solid rgba(217, 167, 65, 0.35);
+      color: #f6e0aa;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .inline-notice.show { display: block; }
+
+    /* Share / Invite Modal */
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .share-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .share-btn:hover { background: var(--surface-3); border-color: rgba(255,255,255,0.28); }
+    .share-btn.whatsapp { border-color: rgba(52, 199, 123, 0.45); color: #8ff0ba; }
+    .share-btn.native { background: var(--gold-soft); border-color: rgba(217, 167, 65, 0.5); color: var(--gold-bright); }
+    .ref-link-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+    .ref-link-box code {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .invite-history {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+    }
+    .invite-history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #050507;
+      padding: 36px var(--container-pad) 44px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-slogan {
+      font-size: 13px;
+      color: var(--gold-bright);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-links button:hover,
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy {
+      width: 100%;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Non-blocking Toast Notification */
+    .toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottom-nav-h) + 16px);
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 440px);
+    }
+    @media (min-width: 900px) {
+      .toast-region { bottom: 26px; }
+    }
+    .toast {
+      background: #171922;
+      color: var(--ink);
+      border: 1px solid rgba(217, 167, 65, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      animation: toastIn 0.22s var(--ease);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Offline Connectivity Notice (shown automatically when offline) -->
+  <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path><path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+    <span>You are offline. Browse and watch saved films inside <strong>My Downloads</strong>.</span>
+  </div>
+
+  <!-- Referral Landing Banner -->
+  <div id="refWelcome" class="ref-welcome" role="status">
+    <span id="refWelcomeText">You were invited to MovieVerse! Share with friends to unlock 7 days of Premium free.</span>
+    <button type="button" id="dismissRefWelcome">Dismiss</button>
+  </div>
+
+  <!-- Top Advertisement Banner ("Advertise Here") — non-sticky, hides for Premium -->
+  <div class="top-ad-banner" id="topAdBanner">
+    <div class="top-ad-inner">
+      <div class="top-ad-copy">
+        <span class="ad-label">Ad</span>
+        <span class="top-ad-title">Advertise Here — Reach movie fans across Nigeria, USA, India, Korea &amp; UK</span>
+      </div>
+      <button type="button" class="top-ad-cta" data-open="adModal">Advertise Here</button>
+    </div>
+  </div>
+
+  <!-- Sticky Single-Row 3-Zone Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Zone 1: Brand Icon + Wordmark -->
+      <a href="#top" class="brand" id="brandHome" aria-label="MovieVerse Home">
+        <img src="/src/assets/images/movieverse_app_icon_1797681183974.jpg" alt="MovieVerse app icon" class="brand-icon" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+        <span>Movie<span class="brand-accent">Verse</span></span>
+      </a>
+
+      <!-- Zone 2: Clean single-line nav links -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-view="home">Home</button>
+        <button type="button" class="nav-link" data-view="top10">Top 10</button>
+        <button type="button" class="nav-link" data-view="mylist">My List<span class="nav-count tabular" id="navMyListCount"></span></button>
+        <button type="button" class="nav-link" data-view="downloads">My Downloads<span class="nav-count tabular" id="navDownloadsCount"></span></button>
+        <button type="button" class="nav-link" data-open="inviteModal">Invite Friends</button>
+      </nav>
+
+      <!-- Zone 3: Search + Primary Gold CTA -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="Search movies" aria-expanded="false" aria-controls="searchDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button type="button" class="btn-gold-sm" id="headerPremiumBtn" data-open="premiumModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Go Premium<span class="gold-label-long" id="premiumBtnSuffix"></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Expandable Live Search Drawer -->
+  <div class="search-drawer" id="searchDrawer">
+    <div class="search-drawer-inner">
+      <div class="search-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search Nollywood, Hollywood, Bollywood, K-Drama, titles, directors, cast..." autocomplete="off" />
+        <button type="button" id="searchClearBtn" class="search-clear" hidden>Clear</button>
+      </div>
+      <button type="button" id="searchCloseBtn" class="btn btn-secondary" style="min-height:42px;padding:0 14px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main id="top">
+    <!-- Hero Spotlight (visible on Home) -->
+    <section class="hero" id="heroSection" aria-label="Featured film"></section>
+
+    <!-- Main Container -->
+    <div class="main-shell">
+      <!-- Filter Bar (Country + Genre) -->
+      <section class="filters-section" id="filtersSection" aria-label="Filter movies">
+        <div class="filter-group">
+          <span class="filter-label">Country</span>
+          <div class="filter-scroll no-scrollbar" id="countryFilters"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Genre</span>
+          <div class="filter-scroll no-scrollbar" id="genreFilters"></div>
+        </div>
+      </section>
+
+      <!-- Dynamic App Views -->
+      <div id="appView"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand" style="font-size:20px;">
+          <img src="/src/assets/images/movieverse_app_icon_1797681183974.jpg" alt="MovieVerse app icon" class="brand-icon" style="width:36px;height:36px;" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          <span>Movie<span class="brand-accent">Verse</span></span>
+        </span>
+        <span class="footer-slogan">Moviesverse - Every story. One verse.</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-view="home">Browse All</button>
+        <button type="button" data-view="top10">Top 10 Charts</button>
+        <button type="button" data-view="mylist">My List</button>
+        <button type="button" data-view="downloads">My Downloads</button>
+        <button type="button" data-open="inviteModal">Invite Friends</button>
+        <button type="button" data-open="premiumModal">Go Premium</button>
+        <button type="button" data-open="adModal">Advertise Here</button>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 MovieVerse. Moviesverse - Every story. One verse.</span>
+        <span>Works offline via saved downloads · Nollywood · Hollywood · Bollywood · K-Drama · UK · Animation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom Navigation Bar (Thumb Zone) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-tab active" data-view="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view="top10">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+      <span>Top 10</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view="mylist">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+      <span>My List</span>
+      <span class="mobile-tab-count tabular" id="mobMyListCount" hidden>0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-view="downloads">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <span>Downloads</span>
+      <span class="mobile-tab-count tabular" id="mobDownloadsCount" hidden>0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-open="inviteModal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+      <span>Invite</span>
+    </button>
+  </nav>
+
+  <!-- Movie Detail / Player / Comments Modal -->
+  <div class="modal-backdrop" id="movieModal" role="dialog" aria-modal="true" aria-labelledby="movieModalTitle">
+    <div class="modal-sheet" id="movieModalSheet"></div>
+  </div>
+
+  <!-- Go Premium Modal -->
+  <div class="modal-backdrop" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumModalTitle">
+    <div class="modal-sheet narrow">
+      <button type="button" class="modal-close" data-close="premiumModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-body" style="padding-top:34px;">
+        <p class="hero-slogan" style="margin-bottom:6px;">Moviesverse - Every story. One verse.</p>
+        <h2 class="modal-title" id="premiumModalTitle">Go Premium — No Ads + Early Access</h2>
+        <p style="font-size:14px;color:var(--ink-muted);margin-bottom:4px;">Unlock the complete global cinema experience with zero interruptions, early premieres, and unlimited offline downloads.</p>
+
+        <div class="plan-grid" role="radiogroup" aria-label="Select payment plan">
+          <button type="button" class="plan-option selected" data-plan="ng" role="radio" aria-checked="true">
+            <span class="plan-region">Option A · For Nigeria</span>
+            <span class="plan-price tabular">₦1,500 <small>/ month</small></span>
+            <span class="plan-methods">Pay with Flutterwave / Paystack</span>
+          </button>
+          <button type="button" class="plan-option" data-plan="intl" role="radio" aria-checked="false">
+            <span class="plan-region">Option B · For Outside Nigeria</span>
+            <span class="plan-price tabular">$2 <small>/ month</small></span>
+            <span class="plan-methods">Pay with Flutterwave / Stripe</span>
+          </button>
+        </div>
+
+        <ul class="perks-list">
+          <li class="perk-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Zero ads — removes top banner and in-feed AdSense boxes</span>
+          </li>
+          <li class="perk-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Early Access premieres across Nollywood, Hollywood, Bollywood &amp; K-Drama</span>
+          </li>
+          <li class="perk-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Offline viewing vault for trips, commutes, and zero-data browsing</span>
+          </li>
+          <li class="perk-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Cancel anytime — instant activation across all your screens</span>
+          </li>
+        </ul>
+
+        <a id="flutterwavePayBtn" href="[PASTE YOUR FLUTTERWAVE LINK HERE]" target="_blank" rel="noopener noreferrer" class="btn btn-gold-lg" style="width:100%;min-height:48px;font-size:15px;">
+          Pay Now With Flutterwave
+        </a>
+
+        <div class="inline-notice" id="flutterwaveNotice">
+          <strong>Setup Note:</strong> Replace <code>[PASTE YOUR FLUTTERWAVE LINK HERE]</code> inside <code>index.html</code> (both in <code>FLUTTERWAVE_LINK</code> near the top of <code>&lt;script&gt;</code> and on the payment button) with your live Flutterwave checkout URL.
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <button type="button" id="toggleDemoPremiumBtn" style="font-size:12.5px;color:var(--gold-bright);font-weight:600;text-decoration:underline;text-underline-offset:3px;">
+            Preview Premium (Hide Ads)
+          </button>
+          <span style="font-size:12px;color:var(--ink-dim);" id="premiumStatusText">Free Plan Active</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invite Friends Modal (Web Share API + localStorage Referral Progress Bar) -->
+  <div class="modal-backdrop" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+    <div class="modal-sheet narrow">
+      <button type="button" class="modal-close" data-close="inviteModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-body" style="padding-top:34px;">
+        <p class="hero-slogan" style="margin-bottom:6px;">Moviesverse - Every story. One verse.</p>
+        <h2 class="modal-title" id="inviteModalTitle">Invite Friends — Get 7 Days Premium Free</h2>
+        <p style="font-size:14px;color:var(--ink-muted);margin-bottom:18px;">Share your personal MovieVerse link with 3 friends on WhatsApp, TikTok, or Instagram. Each successful share updates your referral bar automatically.</p>
+
+        <div class="progress-wrap" style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;">
+          <div class="progress-head">
+            <span>Referral Progress</span>
+            <strong class="tabular" id="inviteModalProgressText">0 / 3 friends invited</strong>
+          </div>
+          <div class="progress-track" style="height:9px;">
+            <div class="progress-fill" id="inviteModalProgressBar"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-size:12.5px;color:var(--ink-dim);">
+            <span id="inviteRewardHint">3 successful invites unlock 7 Days Premium Free</span>
+            <span class="tabular" id="invitePercentText">0%</span>
+          </div>
+        </div>
+
+        <div class="ref-link-box">
+          <code id="refLinkDisplay"></code>
+          <button type="button" class="btn btn-secondary" id="copyRefLinkBtn" style="min-height:34px;padding:0 12px;font-size:12.5px;">Copy Link</button>
+        </div>
+
+        <div class="share-grid">
+          <button type="button" class="share-btn native" id="inviteNativeBtn" style="grid-column:1 / -1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span id="inviteNativeLabel">Share with Friends</span>
+          </button>
+          <button type="button" class="share-btn whatsapp" id="inviteWhatsappBtn">WhatsApp</button>
+          <button type="button" class="share-btn" id="inviteTiktokBtn">TikTok</button>
+          <button type="button" class="share-btn" id="inviteInstagramBtn">Instagram</button>
+          <button type="button" class="share-btn" id="inviteCopyMsgBtn">Copy Invite Message</button>
+        </div>
+
+        <button type="button" id="claimRewardBtn" class="btn btn-gold-lg" style="width:100%;min-height:46px;" disabled>
+          Claim 7 Days Premium Free
+        </button>
+
+        <div class="invite-history" id="inviteHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advertiser Inquiry Modal -->
+  <div class="modal-backdrop" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+    <div class="modal-sheet narrow">
+      <button type="button" class="modal-close" data-close="adModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-body" style="padding-top:34px;">
+        <p class="hero-slogan" style="margin-bottom:6px;">MovieVerse Partner Network</p>
+        <h2 class="modal-title" id="adModalTitle">Advertise on MovieVerse</h2>
+        <p style="font-size:14px;color:var(--ink-muted);margin-bottom:18px;">Put your brand, trailer, or music release in front of film lovers across Nigeria, USA, India, Korea, the UK, and beyond. Both top-banner and between-row Google AdSense slots are pre-built in this file.</p>
+        <form id="adInquiryForm" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" class="text-input" id="adBrandInput" placeholder="Brand or campaign name" required />
+          <input type="email" class="text-input" id="adEmailInput" placeholder="Contact email" required />
+          <textarea class="text-area" id="adMsgInput" rows="3" placeholder="Target countries, budget, and launch dates"></textarea>
+          <button type="submit" class="btn btn-gold-lg" style="width:100%;min-height:46px;">Save Ad Inquiry</button>
+        </form>
+        <p style="font-size:12px;color:var(--ink-dim);margin-top:12px;">To monetize immediately with Google AdSense, drop your <code>&lt;ins class="adsbygoogle"&gt;</code> code into <code>#topAdBanner</code> and <code>.infeed-ad</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       ALL APPLICATION DATA & LOGIC (100% Static, Zero Backend, Zero API Key)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         OWNER CONFIGURATION — Edit your payment link here anytime
+         ------------------------------------------------------------------- */
+      const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
+      const APP_SLOGAN = "Moviesverse - Every story. One verse.";
+      const REFERRAL_TARGET = 3; // Successful invites required for 7 Days Premium Free
+      const MAX_OFFLINE_QUOTA_MB = 5120; // 5 GB display gauge for My Downloads
+
+      const HERO_BANNER_IMG = "/src/assets/images/hero_cinema_banner_1797680947708.jpg";
+
+      /* Storage Keys */
+      const LS = {
+        myList: 'mv_my_list_v1',
+        continueWatching: 'mv_continue_v1',
+        downloads: 'mv_offline_downloads_v1',
+        reactions: 'mv_reactions_v1',
+        userReactions: 'mv_user_reactions_v1',
+        comments: 'mv_comments_v1',
+        shares: 'mv_share_counts_v1',
+        referral: 'mv_referral_state_v1',
+        premium: 'mv_premium_state_v1',
+        adInquiries: 'mv_ad_inquiries_v1',
+        taste: 'mv_taste_profile_v1'
+      };
+
+      /* Category Lists */
+      const COUNTRIES = [
+        { id: 'ALL', label: 'Worldwide' },
+        { id: 'nollywood', label: 'Nollywood (Nigeria)' },
+        { id: 'hollywood', label: 'Hollywood (USA)' },
+        { id: 'bollywood', label: 'Bollywood (India)' },
+        { id: 'kdrama', label: 'K-Drama (Korea)' },
+        { id: 'uk', label: 'UK Movies' },
+        { id: 'animation', label: 'Animation / Cartoon' }
+      ];
+
+      const GENRES = [
+        'All Genres',
+        'Trending Now',
+        'Action',
+        'Comedy',
+        'Romance',
+        'Horror',
+        'Thriller',
+        'Drama',
+        'Family'
+      ];
+
+      const REACTION_EMOJIS = ['🔥', '❤️', '😂', '😮'];
+
+      /* -------------------------------------------------------------------
+         50 GLOBAL MOVIES CATALOG (Nollywood, Hollywood, Bollywood, K-Drama, UK, Animation)
+         ------------------------------------------------------------------- */
+      const MOVIES = [
+        // NOLLYWOOD (10)
+        {
+          id: 'lagos-noir', title: 'Lagos Noir', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Thriller', tags: ['Trending Now', 'Thriller', 'Action'], year: 2026, rating: '8.7', duration: '2h 11m', sizeMB: 680,
+          director: 'Tunde Bakare', cast: 'Chidi Eze, Amaka Okafor, Kunle Bello',
+          synopsis: 'When a dockyard accountant vanishes across Third Mainland Bridge during a blackout, a suspended detective uncovers a high-stakes syndicate trading in stolen port manifests.',
+          shares: 18420, ngRank: 1, usRank: 8, worldRank: 3, earlyAccess: false,
+          palette: ['#0f141e', '#d9a741', '#c83e32'], motif: 'bridge',
+          posterImg: '/src/assets/images/poster_nollywood_flagship_1797680948328.jpg'
+        },
+        {
+          id: 'crown-of-eko', title: 'Crown of Eko', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Drama', tags: ['Trending Now', 'Drama'], year: 2026, rating: '8.5', duration: '2h 04m', sizeMB: 620,
+          director: 'Ngozi Adeyemi', cast: 'Seyi Balogun, Halima Yusuf, Damilola Ogun',
+          synopsis: 'Three siblings inherit a struggling Lagos media empire and have forty days to prove whose vision can survive old money, viral scandal, and family betrayal.',
+          shares: 15210, ngRank: 2, usRank: null, worldRank: 9, earlyAccess: true,
+          palette: ['#1a1114', '#e0b14f', '#7e242c'], motif: 'crown'
+        },
+        {
+          id: 'aba-rising', title: 'Aba Rising', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Action', tags: ['Trending Now', 'Action', 'Drama'], year: 2025, rating: '8.3', duration: '1h 58m', sizeMB: 590,
+          director: 'Emeka Nwosu', cast: 'Uche Nnaji, Blessing Obi, Ibrahim Musa',
+          synopsis: 'A young shoemaker turned street tactician rallies a neighborhood of artisans to protect their market from a ruthless real estate conglomerate.',
+          shares: 12940, ngRank: 3, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#17130d', '#df7f38', '#422c19'], motif: 'horizon'
+        },
+        {
+          id: 'heart-of-lekki', title: 'Heart of Lekki', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Romance', tags: ['Romance', 'Comedy'], year: 2026, rating: '7.9', duration: '1h 49m', sizeMB: 510,
+          director: 'Kemi Ogunleye', cast: 'Tolu Adesina, Femi Lawal, Adaora Ike',
+          synopsis: 'Two rival wedding planners accidentally book the same beachfront estate for two rival Lagos families during one unforgettable Detty December weekend.',
+          shares: 14110, ngRank: 4, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1f1318', '#f08fa1', '#c7693a'], motif: 'sun'
+        },
+        {
+          id: 'harmattan-run', title: 'Harmattan Run', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Action', tags: ['Action', 'Thriller'], year: 2025, rating: '8.1', duration: '1h 55m', sizeMB: 575,
+          director: 'Sadiq Danjuma', cast: 'Yusuf Garba, Funke Akintola, Pete Ojo',
+          synopsis: 'A courier hauling medical supplies through a blinding Kano dust storm becomes the last hope of a village cut off by armed hijackers.',
+          shares: 9840, ngRank: 5, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1c140c', '#d88c3a', '#6e3d1e'], motif: 'dunes'
+        },
+        {
+          id: 'two-wives-abuja', title: 'Two Wives in Abuja', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Comedy', tags: ['Comedy', 'Family'], year: 2025, rating: '7.7', duration: '1h 44m', sizeMB: 485,
+          director: 'Bolaji Martins', cast: 'Chioma Peters, Rotimi Jacobs, Aisha Bello',
+          synopsis: 'When a smooth-talking senator loses his luggage on the eve of a televised dinner, his chaotic assistant must keep two hilarious families from crossing paths.',
+          shares: 11380, ngRank: 6, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#131820', '#eab64d', '#2b6f6a'], motif: 'arch'
+        },
+        {
+          id: 'midnight-danfo', title: 'Midnight Danfo', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Horror', tags: ['Horror', 'Thriller'], year: 2026, rating: '7.8', duration: '1h 42m', sizeMB: 470,
+          director: 'Ifeanyi Odo', cast: 'Zainab Balogun, Kelechi Uche, Segun Arinze',
+          synopsis: 'Five commuters board the last yellow bus leaving Ojuelegba after midnight—only to realize every stop takes them deeper into a forgotten decade.',
+          shares: 10290, ngRank: 7, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0a0f12', '#c8b43c', '#7b1e22'], motif: 'rain'
+        },
+        {
+          id: 'zaria-gold', title: 'Zaria Gold', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Drama', tags: ['Drama', 'Thriller'], year: 2024, rating: '8.2', duration: '2h 09m', sizeMB: 615,
+          director: 'Aminu Kano Jr.', cast: 'Hadiza Umar, Gbemisola Ajayi, Victor Nosa',
+          synopsis: 'A geologist discovers an ancient gold seam beneath a quiet northern campus and must choose between exposing corruption or protecting her hometown.',
+          shares: 8420, ngRank: 8, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#18120c', '#e5b856', '#563c1b'], motif: 'mountain'
+        },
+        {
+          id: 'king-of-the-creek', title: 'King of the Creek', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Action', tags: ['Action', 'Drama'], year: 2025, rating: '8.0', duration: '2h 01m', sizeMB: 605,
+          director: 'Tari Briggs', cast: 'Ebiere Douglas, Osas Ighodaro, Nnamdi Eze',
+          synopsis: 'A former naval diver returns to the Niger Delta to rescue his brother and confronts the smuggler kingpin he once called mentor.',
+          shares: 9120, ngRank: 9, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0b1618', '#48b1a3', '#c89b3c'], motif: 'wave'
+        },
+        {
+          id: 'red-soil-wedding', title: 'Red Soil Wedding', country: 'nollywood', countryLabel: 'Nollywood · Nigeria',
+          genre: 'Family', tags: ['Family', 'Romance', 'Drama'], year: 2025, rating: '7.6', duration: '1h 52m', sizeMB: 520,
+          director: 'Oluwatobi Dada', cast: 'Bimbo Ademoye, Ikechukwu Onu, Mama Ngozi',
+          synopsis: 'Three generations gather in Enugu for a traditional wedding where long-kept recipes, stubborn uncles, and unexpected forgiveness steal the show.',
+          shares: 7850, ngRank: 10, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1d110d', '#d96b43', '#e8b954'], motif: 'lantern'
+        },
+
+        // HOLLYWOOD (10)
+        {
+          id: 'last-train-mojave', title: 'Last Train to Mojave', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Thriller', tags: ['Trending Now', 'Thriller', 'Action'], year: 2026, rating: '8.8', duration: '2h 16m', sizeMB: 740,
+          director: 'Claire Holloway', cast: 'Marcus Hale, Elena Brooks, Jonah Reed',
+          synopsis: 'After a desert storm strands a witness-protection transport in Nevada, an off-duty mechanic has until sunrise to outsmart a clean-up squad with zero witnesses.',
+          shares: 21340, ngRank: null, usRank: 1, worldRank: 1, earlyAccess: false,
+          palette: ['#0d131a', '#df9b49', '#2b4257'], motif: 'car',
+          posterImg: '/src/assets/images/poster_hollywood_flagship_1797680948763.jpg'
+        },
+        {
+          id: 'obsidian-protocol', title: 'Obsidian Protocol', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Action', tags: ['Trending Now', 'Action', 'Thriller'], year: 2026, rating: '8.4', duration: '2h 08m', sizeMB: 710,
+          director: 'Devon Cross', cast: 'Ryan Mercer, Maya Lin, Victor Navarro',
+          synopsis: 'A retired signals analyst discovers her own voiceprint authorized an orbital blackout and races across three continents to shut down the rogue AI decoy.',
+          shares: 17690, ngRank: null, usRank: 2, worldRank: 4, earlyAccess: true,
+          palette: ['#090d14', '#5882c1', '#d9a741'], motif: 'orbit'
+        },
+        {
+          id: 'neon-harbor', title: 'Neon Harbor', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Thriller', tags: ['Trending Now', 'Thriller', 'Drama'], year: 2025, rating: '8.2', duration: '2h 02m', sizeMB: 655,
+          director: 'Sofia Bennett', cast: 'Lucas Sterling, Simone Hart, David Park',
+          synopsis: 'A harbor pilot in Seattle tracks a ghost cargo vessel that broadcasts distress calls from ships sunk thirty years earlier.',
+          shares: 13840, ngRank: null, usRank: 3, worldRank: 8, earlyAccess: false,
+          palette: ['#0a111a', '#e05b52', '#396f8f'], motif: 'city'
+        },
+        {
+          id: 'velocity-nine', title: 'Velocity Nine', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Action', tags: ['Action', 'Trending Now'], year: 2026, rating: '7.9', duration: '1h 57m', sizeMB: 630,
+          director: 'Gabe Morales', cast: 'Andre Vance, Tessa Quinn, Liam Foster',
+          synopsis: 'An underground electric-car builder enters an illegal coast-to-coast endurance rally to clear her brother’s name before midnight.',
+          shares: 12210, ngRank: null, usRank: 4, worldRank: null, earlyAccess: false,
+          palette: ['#141016', '#e04f3e', '#d9a741'], motif: 'car'
+        },
+        {
+          id: 'the-glass-jury', title: 'The Glass Jury', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Drama', tags: ['Drama', 'Thriller'], year: 2025, rating: '8.6', duration: '2h 14m', sizeMB: 640,
+          director: 'Arthur Sterling', cast: 'Hannah Cole, Julian Wright, Nora Patel',
+          synopsis: 'Twelve strangers sequestered inside a brutalist courthouse realize every piece of evidence points to someone inside the deliberation room.',
+          shares: 11920, ngRank: null, usRank: 5, worldRank: 10, earlyAccess: false,
+          palette: ['#111216', '#c5c9d6', '#9b7c42'], motif: 'arch'
+        },
+        {
+          id: 'hollow-pines', title: 'Hollow Pines', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Horror', tags: ['Horror', 'Thriller'], year: 2025, rating: '7.8', duration: '1h 46m', sizeMB: 515,
+          director: 'Caleb Novak', cast: 'Ava Monroe, Ethan Shaw, Grace Liu',
+          synopsis: 'A park ranger mapping dead radio zones in Oregon finds a cabin whose visitors’ log keeps updating every hour with her own handwriting.',
+          shares: 13040, ngRank: null, usRank: 6, worldRank: null, earlyAccess: false,
+          palette: ['#0a110e', '#587868', '#b84239'], motif: 'mountain'
+        },
+        {
+          id: 'starlight-diner', title: 'Starlight Diner', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Romance', tags: ['Romance', 'Comedy', 'Drama'], year: 2025, rating: '8.0', duration: '1h 48m', sizeMB: 495,
+          director: 'Rachel Kim', cast: 'Owen Blake, Camilla Ortiz, Samira Ali',
+          synopsis: 'Over six consecutive snowed-in Fridays at a 24-hour Chicago diner, a burnt-out jazz pianist and an insomniac chef rewrite each other’s endings.',
+          shares: 10680, ngRank: null, usRank: 7, worldRank: null, earlyAccess: false,
+          palette: ['#1a1314', '#e5a44d', '#b8495c'], motif: 'moon'
+        },
+        {
+          id: 'iron-coast', title: 'Iron Coast', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Action', tags: ['Action', 'Drama'], year: 2024, rating: '7.9', duration: '2h 06m', sizeMB: 660,
+          director: 'Brent Dawson', cast: 'Derek Mason, Chloe Price, Antonio Reyes',
+          synopsis: 'Coast Guard rescue divers face a category-five Atlantic hurricane to extract the crew of a drifting research rig.',
+          shares: 8960, ngRank: null, usRank: 9, worldRank: null, earlyAccess: false,
+          palette: ['#0c151c', '#4a85a8', '#d97641'], motif: 'wave'
+        },
+        {
+          id: 'first-light-mars', title: 'First Light Over Mars', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Drama', tags: ['Drama', 'Family'], year: 2026, rating: '8.5', duration: '2h 21m', sizeMB: 780,
+          director: 'Evelyn Cho', cast: 'Noah Grant, Priya Rao, Daniel Kovacs',
+          synopsis: 'When dust cuts off Earth relay signals for fourteen months, a botanist and her young daughter keep the first Martian greenhouse alive against impossible odds.',
+          shares: 11430, ngRank: null, usRank: 10, worldRank: null, earlyAccess: true,
+          palette: ['#1c0f0c', '#df6d43', '#f0c078'], motif: 'orbit'
+        },
+        {
+          id: 'friday-night-swap', title: 'Friday Night Swap', country: 'hollywood', countryLabel: 'Hollywood · USA',
+          genre: 'Comedy', tags: ['Comedy', 'Family'], year: 2025, rating: '7.4', duration: '1h 39m', sizeMB: 450,
+          director: 'Troy Jenkins', cast: 'Kevin Brooks, Megan Ross, Darius Cole',
+          synopsis: 'Two neighboring dads accidentally switch phones before a chaotic championship weekend and end up coaching each other’s very different teams.',
+          shares: 7340, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#141621', '#f0b84f', '#3d9970'], motif: 'sun'
+        },
+
+        // BOLLYWOOD (8)
+        {
+          id: 'monsoon-letter', title: 'Monsoon Letter', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Romance', tags: ['Trending Now', 'Romance', 'Drama'], year: 2026, rating: '8.7', duration: '2h 18m', sizeMB: 695,
+          director: 'Ananya Deshmukh', cast: 'Kabir Mehta, Meera Nair, Rohan Kapoor',
+          synopsis: 'Every rainy season in Mumbai, an unsent letter tucked inside a secondhand novel guides two strangers across Marine Drive toward a truth thirty years in the making.',
+          shares: 19050, ngRank: null, usRank: null, worldRank: 2, earlyAccess: false,
+          palette: ['#101824', '#c9384a', '#e8b354'], motif: 'rain',
+          posterImg: '/src/assets/images/poster_bollywood_flagship_1797680948605.jpg'
+        },
+        {
+          id: 'mumbai-underworld', title: 'Mumbai Underworld', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Action', tags: ['Trending Now', 'Action', 'Thriller'], year: 2026, rating: '8.4', duration: '2h 24m', sizeMB: 760,
+          director: 'Vikramaditya Rao', cast: 'Arjun Malhotra, Diya Sen, Farhan Qureshi',
+          synopsis: 'A former sound engineer eavesdrops on a coded frequency beneath the local railway and triggers a breathless citywide cat-and-mouse chase.',
+          shares: 14820, ngRank: null, usRank: null, worldRank: 7, earlyAccess: true,
+          palette: ['#160f11', '#e04f39', '#d9a741'], motif: 'city'
+        },
+        {
+          id: 'saffron-skies', title: 'Saffron Skies', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Drama', tags: ['Drama', 'Family'], year: 2025, rating: '8.3', duration: '2h 12m', sizeMB: 645,
+          director: 'Mira Kulkarni', cast: 'Ishaan Verma, Kavya Iyer, Devika Joshi',
+          synopsis: 'A gifted sitar prodigy leaves Jaipur for London, only to discover her late grandfather’s final raga can only be finished back home.',
+          shares: 10940, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1e130c', '#eb933b', '#b84231'], motif: 'sun'
+        },
+        {
+          id: 'chasing-chai', title: 'Chasing Chai', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Comedy', tags: ['Comedy', 'Romance'], year: 2025, rating: '7.8', duration: '1h 54m', sizeMB: 525,
+          director: 'Siddharth Shah', cast: 'Vivaan Khanna, Zara Merchant, Neil Bose',
+          synopsis: 'A perfectionist food critic falls for the witty owner of the tiny roadside tea stall he accidentally shuts down in a viral review.',
+          shares: 11730, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1a140f', '#df9b44', '#40826d'], motif: 'lantern'
+        },
+        {
+          id: 'the-palace-keeper', title: 'The Palace Keeper', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Thriller', tags: ['Thriller', 'Horror'], year: 2025, rating: '8.0', duration: '2h 05m', sizeMB: 600,
+          director: 'Raghav Menon', cast: 'Neha Sharma, Aditya Roy, Bhavna Tiwari',
+          synopsis: 'Hired to catalogue a sealed Rajasthan fortress before auction, an archivist unlocks corridors where the palace portraits change after dusk.',
+          shares: 9410, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#140d12', '#c88d3a', '#7c2939'], motif: 'arch'
+        },
+        {
+          id: 'echoes-of-varanasi', title: 'Echoes of Varanasi', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Drama', tags: ['Drama', 'Romance'], year: 2024, rating: '8.2', duration: '2h 08m', sizeMB: 610,
+          director: 'Aparna Ghosh', cast: 'Rehaan Gill, Tanvi Patel, Manoj Nair',
+          synopsis: 'Two strangers sharing a dawn boat along the ghats discover they are both searching for the same lost photograph.',
+          shares: 8620, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#12101a', '#f0a64b', '#52497a'], motif: 'wave'
+        },
+        {
+          id: 'midnight-rickshaw', title: 'Midnight Rickshaw', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Action', tags: ['Action', 'Comedy'], year: 2025, rating: '7.7', duration: '1h 51m', sizeMB: 515,
+          director: 'Karan Bedi', cast: 'Aarav Singh, Rhea Das, Sanjay Mishra',
+          synopsis: 'One night, one yellow-and-black auto, and a misdelivered diamond turn an ordinary Delhi driver into the city’s most wanted hero.',
+          shares: 9120, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#15130c', '#e6b83e', '#266b5c'], motif: 'car'
+        },
+        {
+          id: 'rhythm-of-jaipur', title: 'Rhythm of Jaipur', country: 'bollywood', countryLabel: 'Bollywood · India',
+          genre: 'Family', tags: ['Family', 'Comedy', 'Romance'], year: 2026, rating: '7.9', duration: '1h 59m', sizeMB: 560,
+          director: 'Priya Mathur', cast: 'Samar Joshi, Anika Gupta, Vikram Sethi',
+          synopsis: 'A fiercely competitive street-dance crew must team up with their grandmother’s classical troupe to win the national festival.',
+          shares: 8890, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1e1118', '#e86882', '#e8b64f'], motif: 'crown'
+        },
+
+        // K-DRAMA (8)
+        {
+          id: 'seoul-after-rain', title: 'Seoul After Rain', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Thriller', tags: ['Trending Now', 'Thriller', 'Romance'], year: 2026, rating: '8.9', duration: '2h 09m', sizeMB: 675,
+          director: 'Park Min-ho', cast: 'Seo Ji-yeon, Kang Do-hyun, Choi Yoon-a',
+          synopsis: 'Beneath the slick stone alleys of Bukchon, a forensic photographer notices the same stranger under a clear umbrella in twelve unsolved cases spanning ten years.',
+          shares: 20180, ngRank: null, usRank: null, worldRank: 5, earlyAccess: false,
+          palette: ['#0c1218', '#e0a84a', '#35495e'], motif: 'rain',
+          posterImg: '/src/assets/images/poster_kdrama_flagship_1797680949736.jpg'
+        },
+        {
+          id: 'bus-stop-14', title: 'Bus Stop 14', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Romance', tags: ['Trending Now', 'Romance', 'Drama'], year: 2026, rating: '8.5', duration: '1h 56m', sizeMB: 565,
+          director: 'Kim Ha-eun', cast: 'Lee Tae-woo, Jung So-min, Han Ji-min',
+          synopsis: 'Every evening at 11:14 PM, a tired architect and a night-shift cellist trade silent sticky notes on a bench until one forgets to show up.',
+          shares: 16490, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#10141c', '#d8a55d', '#6e526b'], motif: 'moon'
+        },
+        {
+          id: 'glass-apartment', title: 'Glass Apartment', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Thriller', tags: ['Thriller', 'Drama', 'Horror'], year: 2025, rating: '8.4', duration: '2h 03m', sizeMB: 620,
+          director: 'Yoon Jae-sung', cast: 'Im Soo-jung, Song Min-kyu, Oh Dal-soo',
+          synopsis: 'The residents of an ultra-luxury Gangnam tower receive identical text messages each Friday night revealing one secret from the floor above.',
+          shares: 14120, ngRank: null, usRank: null, worldRank: null, earlyAccess: true,
+          palette: ['#0b0f14', '#6d91ad', '#d44c44'], motif: 'city'
+        },
+        {
+          id: 'winter-at-jeju', title: 'Winter at Jeju', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Drama', tags: ['Drama', 'Romance', 'Family'], year: 2025, rating: '8.3', duration: '1h 58m', sizeMB: 550,
+          director: 'Seo Hye-rin', cast: 'Moon Ga-young, Shin Jae-hoon, Lee Mi-sook',
+          synopsis: 'Returning to her family’s seaside tangerine orchard during a quiet winter, a chef discovers letters that mend a twenty-year silence.',
+          shares: 11260, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#11161e', '#e59448', '#4f7c8a'], motif: 'wave'
+        },
+        {
+          id: 'prosecutors-daughter', title: 'The Prosecutor’s Daughter', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Action', tags: ['Action', 'Thriller'], year: 2026, rating: '8.2', duration: '2h 07m', sizeMB: 660,
+          director: 'Cho Sung-woo', cast: 'Bae Su-ji, Ryu Jun-yeol, Kim Sang-ho',
+          synopsis: 'A public defender goes undercover inside an elite maritime firm after realizing her father’s final conviction framed the wrong man.',
+          shares: 12030, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0d0f15', '#b83c3c', '#d4a24a'], motif: 'bridge'
+        },
+        {
+          id: 'crimson-hanbok', title: 'Crimson Hanbok', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Drama', tags: ['Drama', 'Romance'], year: 2024, rating: '8.6', duration: '2h 15m', sizeMB: 685,
+          director: 'Hwang Ji-won', cast: 'Go Yoon-jung, Nam Joo-hyuk, Yoon Yeo-jung',
+          synopsis: 'In late Joseon, a royal seamstress weaves coded messages inside ceremonial silk to save a forbidden archive from burning.',
+          shares: 13540, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#190d11', '#c7343e', '#e2ba64'], motif: 'lantern'
+        },
+        {
+          id: 'late-night-ramen', title: 'Late Night Ramen', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Comedy', tags: ['Comedy', 'Family'], year: 2025, rating: '7.9', duration: '1h 45m', sizeMB: 490,
+          director: 'Jang Hoon', cast: 'Park Seo-joon, Lee Sung-kyung, Sung Dong-il',
+          synopsis: 'A fiery ex-boxer opens a tiny rooftop noodle shop whose eccentric regulars accidentally turn his secret broth into a viral sensation.',
+          shares: 9910, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1a130e', '#f0a243', '#cf4836'], motif: 'sun'
+        },
+        {
+          id: 'ghosts-of-gangnam', title: 'Ghosts of Gangnam', country: 'kdrama', countryLabel: 'K-Drama · Korea',
+          genre: 'Horror', tags: ['Horror', 'Thriller'], year: 2025, rating: '8.1', duration: '1h 52m', sizeMB: 540,
+          director: 'Lim Tae-hyung', cast: 'Kim Da-mi, Joo Ji-hoon, Ra Mi-ran',
+          synopsis: 'A late-night livestreamer enters an abandoned karaoke plaza for views, only to find the mic still remembers who never left.',
+          shares: 11880, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#090c11', '#b3384b', '#4d617a'], motif: 'city'
+        },
+
+        // UK MOVIES (7)
+        {
+          id: 'fog-over-thames', title: 'Fog Over Thames', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Thriller', tags: ['Trending Now', 'Thriller', 'Drama'], year: 2026, rating: '8.4', duration: '2h 06m', sizeMB: 645,
+          director: 'Gareth Davies', cast: 'Freya Bennett, Idris Shaw, Harriet Clarke',
+          synopsis: 'When a rare ledger disappears from a riverside auction house during a dense London fog, an insurance investigator follows a trail down to the Victorian tunnels.',
+          shares: 11520, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0c1115', '#8ca4b5', '#cfa047'], motif: 'bridge'
+        },
+        {
+          id: 'soho-syndicate', title: 'Soho Syndicate', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Action', tags: ['Action', 'Thriller'], year: 2025, rating: '8.1', duration: '1h 59m', sizeMB: 595,
+          director: 'Callum Reid', cast: 'Saffron Cole, Daniel Osei, Toby Marsh',
+          synopsis: 'A sharp-tongued jazz club manager inherits her uncle’s debts and outmaneuvers three rival Soho crews in a single chaotic weekend.',
+          shares: 10240, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#141013', '#c84238', '#d9a741'], motif: 'city'
+        },
+        {
+          id: 'the-bakers-alibi', title: 'The Baker’s Alibi', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Comedy', tags: ['Comedy', 'Romance'], year: 2025, rating: '7.8', duration: '1h 46m', sizeMB: 495,
+          director: 'Fiona McBride', cast: 'Poppy Ellis, Jack Turner, Meera Patel',
+          synopsis: 'An introverted Edinburgh sourdough baker accidentally becomes the chief detective’s alibi—and the town’s most eligible suspect.',
+          shares: 8410, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#161411', '#e0a95c', '#58786d'], motif: 'arch'
+        },
+        {
+          id: 'cornwall-calling', title: 'Cornwall Calling', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Romance', tags: ['Romance', 'Drama'], year: 2025, rating: '8.0', duration: '1h 51m', sizeMB: 520,
+          director: 'Eleanor Ward', cast: 'Imogen Fox, Leo Grant, Sarah Hughes',
+          synopsis: 'A London marine biologist spends one stormy autumn restoring a cliffside lighthouse alongside the quiet carpenter who refuses to sell it.',
+          shares: 7940, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0f161b', '#528299', '#d8a662'], motif: 'wave'
+        },
+        {
+          id: 'east-end-encore', title: 'East End Encore', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Drama', tags: ['Drama', 'Family'], year: 2026, rating: '8.2', duration: '2h 02m', sizeMB: 585,
+          director: 'Tariq Mahmood', cast: 'Amina Hassan, Ben Carter, Olivia Pearce',
+          synopsis: 'A retired choir director reopens a threatened East London community hall for one final winter concert that brings the whole borough together.',
+          shares: 8230, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#131218', '#e5b252', '#705880'], motif: 'lantern'
+        },
+        {
+          id: 'manor-of-lies', title: 'Manor of Lies', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Horror', tags: ['Horror', 'Thriller'], year: 2024, rating: '7.6', duration: '1h 48m', sizeMB: 510,
+          director: 'Alistair Finch', cast: 'Clara Doyle, Hugh Sterling, Gemma Reid',
+          synopsis: 'Stranded in a Yorkshire estate during a blizzard, a family attorney realizes the will only allows one heir to leave alive.',
+          shares: 9060, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0d0e11', '#6e7585', '#9e2e36'], motif: 'mountain'
+        },
+        {
+          id: 'northern-line', title: 'Northern Line', country: 'uk', countryLabel: 'UK Cinema',
+          genre: 'Thriller', tags: ['Thriller', 'Action'], year: 2025, rating: '7.9', duration: '1h 43m', sizeMB: 490,
+          director: 'Zoe Ashworth', cast: 'Kieran Walsh, Priya Shah, Sam Bennett',
+          synopsis: 'After an unscheduled stop deep beneath Camden, a night commuter races the clock to decode a ticking warning left on an empty seat.',
+          shares: 8690, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0b1015', '#cf493e', '#4b6885'], motif: 'rain'
+        },
+
+        // ANIMATION / CARTOON (7)
+        {
+          id: 'kibo-sky-whale', title: 'Kibo & the Sky Whale', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Family', tags: ['Trending Now', 'Family', 'Drama'], year: 2026, rating: '9.0', duration: '1h 48m', sizeMB: 560,
+          director: 'Haruto Sato', cast: 'Voice: Maya Chen, Noah Ellis, Sora Takahashi',
+          synopsis: 'Guided by a brass lantern and an ancient song, a fearless young traveler rides the twilight clouds beside a luminous sky whale to bring lost starlight back to her valley.',
+          shares: 22410, ngRank: null, usRank: null, worldRank: 6, earlyAccess: false,
+          palette: ['#0f1428', '#78a8f0', '#f0b85e'], motif: 'whale',
+          posterImg: '/src/assets/images/poster_animation_flagship_1797680949079.jpg'
+        },
+        {
+          id: 'clockwork-sparrow', title: 'Clockwork Sparrow', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Family', tags: ['Family', 'Action'], year: 2025, rating: '8.3', duration: '1h 36m', sizeMB: 470,
+          director: 'Lucia Conti', cast: 'Voice: Leo Ruiz, Ava Singh, Oliver Shaw',
+          synopsis: 'Inside a towering hilltop clock, a tiny brass bird escapes its gear room to save a frozen village from losing tomorrow.',
+          shares: 10940, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#18130e', '#e5b254', '#50809e'], motif: 'orbit'
+        },
+        {
+          id: 'mango-street-kids', title: 'Mango Street Kids', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Comedy', tags: ['Comedy', 'Family'], year: 2026, rating: '8.4', duration: '1h 32m', sizeMB: 445,
+          director: 'Dami Adeola', cast: 'Voice: Teni Okafor, Kofi Mensah, Zuri Ali',
+          synopsis: 'Four inventive neighborhood kids build a pedal-powered rocket cart out of scrap radios to win the summer science parade.',
+          shares: 12780, ngRank: null, usRank: null, worldRank: null, earlyAccess: true,
+          palette: ['#1d140c', '#f09f3e', '#44a882'], motif: 'sun'
+        },
+        {
+          id: 'cloud-kingdom', title: 'Cloud Kingdom', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Family', tags: ['Family', 'Romance'], year: 2025, rating: '8.2', duration: '1h 41m', sizeMB: 485,
+          director: 'Camille Laurent', cast: 'Voice: Chloe Martin, Kenji Ito, Ella Brooks',
+          synopsis: 'Two weather painters living on opposite floating islands must unite their colors before the Great Monsoon erases the sky bridge.',
+          shares: 9720, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#12182b', '#87a8d9', '#f09fa8'], motif: 'moon'
+        },
+        {
+          id: 'little-lantern', title: 'Little Lantern', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Family', tags: ['Family', 'Drama'], year: 2025, rating: '8.5', duration: '1h 29m', sizeMB: 420,
+          director: 'Mei-Ling Zhou', cast: 'Voice: Hana Lin, Samira Patel, Ben Hall',
+          synopsis: 'On the night of the autumn festival, a shy paper lantern drifts beyond the harbor and helps a lost fox cub find the road home.',
+          shares: 11640, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#1a1014', '#f2a447', '#c84a3d'], motif: 'lantern'
+        },
+        {
+          id: 'orbit-pups', title: 'Orbit Pups', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Comedy', tags: ['Comedy', 'Family', 'Action'], year: 2026, rating: '7.9', duration: '1h 28m', sizeMB: 410,
+          director: 'Tomasz Nowak', cast: 'Voice: Max Ortiz, Ruby James, Kai Park',
+          synopsis: 'Three mischievous shelter dogs accidentally stow away aboard a lunar cargo pod and become the galaxy’s clumsiest rescue squad.',
+          shares: 10310, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#0f1624', '#5ca0d3', '#f0c05a'], motif: 'orbit'
+        },
+        {
+          id: 'paper-dragon', title: 'Paper Dragon', country: 'animation', countryLabel: 'Animation · Global',
+          genre: 'Action', tags: ['Action', 'Family'], year: 2024, rating: '8.1', duration: '1h 39m', sizeMB: 465,
+          director: 'Jin-Woo Seo', cast: 'Voice: Mina Song, Dylan Cross, Priya Nair',
+          synopsis: 'A young origami master folds a guardian dragon to life to recover the stolen ink brush that paints the four seasons.',
+          shares: 9540, ngRank: null, usRank: null, worldRank: null, earlyAccess: false,
+          palette: ['#161013', '#e05344', '#e5b858'], motif: 'mountain'
+        }
+      ];
+
+      /* Seeded Initial Viewer Comments (for authentic liveliness on first click) */
+      const SEED_COMMENTS = {
+        'lagos-noir': [
+          { author: 'Chinedu O.', time: '2h ago', text: 'The Third Mainland Bridge cinematography feels straight out of a festival premiere. 🔥' },
+          { author: 'Sarah M.', time: '5h ago', text: 'Watched from London and recommended it to my entire group chat immediately.' }
+        ],
+        'last-train-mojave': [
+          { author: 'Devon K.', time: '1h ago', text: 'Best desert thriller pacing I have seen all year. That sunrise sequence hit hard.' },
+          { author: 'Amina B.', time: '6h ago', text: 'Saved this to My Downloads for my flight tomorrow. Zero buffering.' }
+        ],
+        'monsoon-letter': [
+          { author: 'Riya P.', time: '3h ago', text: 'The rain scene on Marine Drive had me tearing up. Pure poetry. ❤️' },
+          { author: 'Tobi A.', time: '1d ago', text: 'Nollywood and Bollywood fans both need this on their watchlist.' }
+        ],
+        'seoul-after-rain': [
+          { author: 'Minji K.', time: '4h ago', text: 'That umbrella twist in the final act left me speechless 😮' }
+        ],
+        'kibo-sky-whale': [
+          { author: 'Grace N.', time: '2h ago', text: 'Watched with my kids twice already. The hand-painted sky looks magical.' }
+        ]
+      };
+
+      /* -------------------------------------------------------------------
+         LOCAL STORAGE HELPERS (safe fallback if storage disabled)
+         ------------------------------------------------------------------- */
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          /* ignore quota errors gracefully */
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         APPLICATION STATE
+         ------------------------------------------------------------------- */
+      const state = {
+        view: 'home', // 'home' | 'top10' | 'mylist' | 'downloads'
+        country: 'ALL',
+        genre: 'All Genres',
+        search: '',
+        selectedPlan: 'ng',
+        downloadsSort: 'recent',
+        clearConfirmArmed: false,
+        activeMovieId: null,
+        playerPlaying: false,
+        playerPct: 0,
+        playerTimer: null,
+        captionsOn: true,
+        audioOn: false,
+        audioCtx: null,
+        audioNodes: null,
+        myList: readJSON(LS.myList, []),
+        continueWatching: readJSON(LS.continueWatching, {}), // { [id]: { pct, updatedAt } }
+        downloads: readJSON(LS.downloads, {}), // { [id]: { savedAt, sizeMB, snapshot } }
+        reactions: readJSON(LS.reactions, {}), // { [id]: { '🔥': n, ... } }
+        userReactions: readJSON(LS.userReactions, {}), // { [id]: ['🔥'] }
+        comments: readJSON(LS.comments, {}), // { [id]: [{author,time,text}] }
+        shares: readJSON(LS.shares, {}), // { [id]: extraCount }
+        taste: readJSON(LS.taste, { genres: {}, countries: {} }),
+        premium: readJSON(LS.premium, { active: false, expiresAt: null, source: null }),
+        referral: readJSON(LS.referral, null)
+      };
+
+      if (!state.referral) {
+        const randCode = 'MV-' + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.floor(10 + Math.random() * 89);
+        state.referral = {
+          code: randCode,
+          successfulInvites: 0,
+          rewardClaimed: false,
+          history: [] // [{ channel, at }]
+        };
+        writeJSON(LS.referral, state.referral);
+      }
+
+      /* Seed initial deterministic reactions for each movie once */
+      function getReactions(movie) {
+        if (!state.reactions[movie.id]) {
+          const base = Math.max(40, Math.round(movie.shares / 18));
+          let h = 0;
+          for (let i = 0; i < movie.id.length; i++) h = (h * 31 + movie.id.charCodeAt(i)) % 997;
+          state.reactions[movie.id] = {
+            '🔥': base + (h % 90),
+            '❤️': Math.round(base * 0.85) + ((h * 3) % 70),
+            '😂': Math.round(base * (movie.genre === 'Comedy' ? 1.15 : 0.22)) + ((h * 5) % 30),
+            '😮': Math.round(base * (movie.genre === 'Thriller' || movie.genre === 'Horror' ? 0.92 : 0.45)) + ((h * 7) % 45)
+          };
+        }
+        return state.reactions[movie.id];
+      }
+
+      function getMovieShareCount(movie) {
+        return movie.shares + (state.shares[movie.id] || 0);
+      }
+
+      function getMovieComments(movieId) {
+        const userList = state.comments[movieId] || [];
+        const seeded = SEED_COMMENTS[movieId] || [
+          { author: 'MovieVerse Fan', time: '1d ago', text: 'Great story and strong pacing. Added to My Downloads for later.' }
+        ];
+        return [...userList, ...seeded];
+      }
+
+      function isPremiumActive() {
+        if (!state.premium.active) return false;
+        if (state.premium.expiresAt && Date.now() > state.premium.expiresAt) {
+          state.premium.active = false;
+          writeJSON(LS.premium, state.premium);
+          return false;
+        }
+        return true;
+      }
+
+      function syncPremiumUI() {
+        const active = isPremiumActive();
+        document.body.classList.toggle('premium-active', active);
+        const suffix = document.getElementById('premiumBtnSuffix');
+        const statusEl = document.getElementById('premiumStatusText');
+        const toggleBtn = document.getElementById('toggleDemoPremiumBtn');
+        if (suffix) suffix.textContent = active ? ' Active' : '';
+        if (statusEl) {
+          if (active && state.premium.expiresAt) {
+            const days = Math.max(1, Math.ceil((state.premium.expiresAt - Date.now()) / 86400000));
+            statusEl.textContent = `Premium Active (${days}d left)`;
+          } else if (active) {
+            statusEl.textContent = 'Premium Active · Ad-Free';
+          } else {
+            statusEl.textContent = 'Free Plan Active';
+          }
+        }
+        if (toggleBtn) {
+          toggleBtn.textContent = active ? 'Switch Back to Free View' : 'Preview Premium (Hide Ads)';
+        }
+      }
+
+      function getAppBaseUrl() {
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            return window.location.origin + window.location.pathname;
+          }
+        } catch (e) {}
+        return 'https://movieverse.app/';
+      }
+
+      function getReferralUrl() {
+        const base = getAppBaseUrl();
+        const sep = base.includes('?') ? '&' : '?';
+        return `${base}${sep}ref=${encodeURIComponent(state.referral.code)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtCount(n) {
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+      }
+
+      function recordTaste(movie, weight) {
+        state.taste.genres[movie.genre] = (state.taste.genres[movie.genre] || 0) + weight;
+        state.taste.countries[movie.country] = (state.taste.countries[movie.country] || 0) + weight;
+        writeJSON(LS.taste, state.taste);
+      }
+
+      /* -------------------------------------------------------------------
+         BESPOKE ART-DIRECTED SVG POSTER GENERATOR (Offline & Zero Broken Images)
+         ------------------------------------------------------------------- */
+      function buildPosterSVG(movie, wide) {
+        const [bg, acc1, acc2] = movie.palette || ['#101218', '#d9a741', '#5c3c2a'];
+        const w = wide ? 640 : 300;
+        const h = wide ? 360 : 400;
+        const gid = 'g_' + movie.id.replace(/[^a-z0-9]/gi, '') + (wide ? '_w' : '_p');
+
+        let scene = '';
+        switch (movie.motif) {
+          case 'bridge':
+            scene = `
+              <line x1="0" y1="${h * 0.64}" x2="${w}" y2="${h * 0.64}" stroke="${acc1}" stroke-width="2" opacity="0.65"/>
+              <path d="M${w*0.08} ${h*0.64} Q${w*0.32} ${h*0.24} ${w*0.56} ${h*0.64}" fill="none" stroke="${acc1}" stroke-width="2" opacity="0.5"/>
+              <path d="M${w*0.44} ${h*0.64} Q${w*0.68} ${h*0.24} ${w*0.94} ${h*0.64}" fill="none" stroke="${acc2}" stroke-width="2" opacity="0.45"/>
+              <line x1="${w*0.32}" y1="${h*0.35}" x2="${w*0.32}" y2="${h*0.82}" stroke="#ffffff" stroke-width="3" opacity="0.24"/>
+              <line x1="${w*0.68}" y1="${h*0.35}" x2="${w*0.68}" y2="${h*0.82}" stroke="#ffffff" stroke-width="3" opacity="0.22"/>
+              <rect x="0" y="${h*0.66}" width="${w}" height="${h*0.34}" fill="${bg}" opacity="0.72"/>
+              <line x1="${w*0.22}" y1="${h*0.72}" x2="${w*0.42}" y2="${h*0.72}" stroke="${acc1}" stroke-width="2" opacity="0.42"/>
+              <line x1="${w*0.54}" y1="${h*0.77}" x2="${w*0.78}" y2="${h*0.77}" stroke="${acc2}" stroke-width="2" opacity="0.38"/>
+            `;
+            break;
+          case 'city':
+            scene = `
+              <rect x="${w*0.08}" y="${h*0.34}" width="${w*0.14}" height="${h*0.55}" fill="#000" opacity="0.45"/>
+              <rect x="${w*0.25}" y="${h*0.22}" width="${w*0.18}" height="${h*0.67}" fill="#000" opacity="0.56"/>
+              <rect x="${w*0.47}" y="${h*0.16}" width="${w*0.16}" height="${h*0.73}" fill="#000" opacity="0.62"/>
+              <rect x="${w*0.67}" y="${h*0.28}" width="${w*0.14}" height="${h*0.61}" fill="#000" opacity="0.5"/>
+              <rect x="${w*0.83}" y="${h*0.40}" width="${w*0.12}" height="${h*0.49}" fill="#000" opacity="0.42"/>
+              <circle cx="${w*0.55}" cy="${h*0.30}" r="${w*0.015}" fill="${acc1}" opacity="0.9"/>
+              <rect x="${w*0.30}" y="${h*0.32}" width="${w*0.08}" height="3" fill="${acc1}" opacity="0.65"/>
+              <rect x="${w*0.51}" y="${h*0.38}" width="${w*0.07}" height="3" fill="${acc2}" opacity="0.65"/>
+              <rect x="${w*0.71}" y="${h*0.40}" width="${w*0.06}" height="3" fill="${acc1}" opacity="0.5"/>
+            `;
+            break;
+          case 'car':
+            scene = `
+              <polygon points="${w*0.48},${h*0.52} ${w*0.10},${h} ${w*0.90},${h}" fill="#000" opacity="0.55"/>
+              <line x1="${w*0.50}" y1="${h*0.54}" x2="${w*0.50}" y2="${h*0.94}" stroke="${acc1}" stroke-width="2" stroke-dasharray="10 10" opacity="0.65"/>
+              <circle cx="${w*0.40}" cy="${h*0.60}" r="${w*0.04}" fill="${acc1}" opacity="0.82"/>
+              <circle cx="${w*0.60}" cy="${h*0.60}" r="${w*0.04}" fill="${acc2}" opacity="0.72"/>
+              <rect x="${w*0.30}" y="${h*0.58}" width="${w*0.40}" height="${h*0.055}" rx="8" fill="#050608" opacity="0.92"/>
+            `;
+            break;
+          case 'rain':
+            scene = `
+              <circle cx="${w*0.52}" cy="${h*0.34}" r="${w*0.26}" fill="${acc1}" opacity="0.16"/>
+              <line x1="${w*0.18}" y1="0" x2="${w*0.10}" y2="${h*0.75}" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+              <line x1="${w*0.36}" y1="0" x2="${w*0.28}" y2="${h*0.80}" stroke="#ffffff" stroke-width="1" opacity="0.18"/>
+              <line x1="${w*0.62}" y1="0" x2="${w*0.54}" y2="${h*0.72}" stroke="#ffffff" stroke-width="1" opacity="0.15"/>
+              <line x1="${w*0.80}" y1="0" x2="${w*0.72}" y2="${h*0.85}" stroke="#ffffff" stroke-width="1" opacity="0.17"/>
+              <path d="M${w*0.34} ${h*0.48} Q${w*0.50} ${h*0.28} ${w*0.66} ${h*0.48} Z" fill="#050608" opacity="0.84"/>
+              <rect x="${w*0.49}" y="${h*0.48}" width="3" height="${h*0.22}" fill="#050608" opacity="0.85"/>
+            `;
+            break;
+          case 'orbit':
+            scene = `
+              <circle cx="${w*0.54}" cy="${h*0.36}" r="${w*0.24}" fill="${acc2}" opacity="0.22"/>
+              <circle cx="${w*0.54}" cy="${h*0.36}" r="${w*0.14}" fill="${acc1}" opacity="0.72"/>
+              <ellipse cx="${w*0.52}" cy="${h*0.37}" rx="${w*0.36}" ry="${w*0.09}" fill="none" stroke="${acc1}" stroke-width="1.6" transform="rotate(-14 ${w*0.52} ${h*0.37})" opacity="0.72"/>
+              <circle cx="${w*0.22}" cy="${h*0.18}" r="2" fill="#fff" opacity="0.7"/>
+              <circle cx="${w*0.82}" cy="${h*0.22}" r="2.5" fill="#fff" opacity="0.6"/>
+              <circle cx="${w*0.74}" cy="${h*0.52}" r="1.8" fill="#fff" opacity="0.5"/>
+            `;
+            break;
+          case 'wave':
+            scene = `
+              <circle cx="${w*0.50}" cy="${h*0.34}" r="${w*0.18}" fill="${acc1}" opacity="0.25"/>
+              <path d="M0 ${h*0.58} Q${w*0.26} ${h*0.48} ${w*0.52} ${h*0.58} T${w} ${h*0.56} L${w} ${h} L0 ${h} Z" fill="${acc2}" opacity="0.34"/>
+              <path d="M0 ${h*0.66} Q${w*0.24} ${h*0.58} ${w*0.56} ${h*0.67} T${w} ${h*0.64} L${w} ${h} L0 ${h} Z" fill="#06080b" opacity="0.62"/>
+              <path d="M0 ${h*0.74} Q${w*0.34} ${h*0.68} ${w*0.66} ${h*0.76} T${w} ${h*0.72} L${w} ${h} L0 ${h} Z" fill="#050608" opacity="0.82"/>
+            `;
+            break;
+          case 'mountain':
+          case 'dunes':
+            scene = `
+              <circle cx="${w*0.50}" cy="${h*0.30}" r="${w*0.15}" fill="${acc1}" opacity="0.55"/>
+              <polygon points="0,${h*0.72} ${w*0.28},${h*0.38} ${w*0.58},${h*0.72}" fill="#050608" opacity="0.62"/>
+              <polygon points="${w*0.34},${h*0.78} ${w*0.68},${h*0.34} ${w},${h*0.78}" fill="#050608" opacity="0.78"/>
+              <rect x="0" y="${h*0.72}" width="${w}" height="${h*0.28}" fill="#050608" opacity="0.85"/>
+            `;
+            break;
+          case 'crown':
+          case 'arch':
+            scene = `
+              <path d="M${w*0.18} ${h*0.82} L${w*0.18} ${h*0.42} A${w*0.32} ${h*0.22} 0 0 1 ${w*0.82} ${h*0.42} L${w*0.82} ${h*0.82}" fill="none" stroke="${acc1}" stroke-width="2" opacity="0.55"/>
+              <path d="M${w*0.28} ${h*0.82} L${w*0.28} ${h*0.45} A${w*0.22} ${h*0.16} 0 0 1 ${w*0.72} ${h*0.45} L${w*0.72} ${h*0.82}" fill="${acc2}" opacity="0.22"/>
+              <circle cx="${w*0.50}" cy="${h*0.38}" r="${w*0.10}" fill="${acc1}" opacity="0.45"/>
+            `;
+            break;
+          case 'lantern':
+          case 'sun':
+            scene = `
+              <circle cx="${w*0.50}" cy="${h*0.34}" r="${w*0.28}" fill="${acc1}" opacity="0.18"/>
+              <circle cx="${w*0.50}" cy="${h*0.34}" r="${w*0.16}" fill="${acc1}" opacity="0.52"/>
+              <circle cx="${w*0.26}" cy="${h*0.22}" r="${w*0.03}" fill="${acc1}" opacity="0.55"/>
+              <circle cx="${w*0.76}" cy="${h*0.46}" r="${w*0.035}" fill="${acc2}" opacity="0.6"/>
+              <circle cx="${w*0.72}" cy="${h*0.20}" r="${w*0.02}" fill="#fff" opacity="0.55"/>
+            `;
+            break;
+          case 'moon':
+          case 'whale':
+            scene = `
+              <circle cx="${w*0.64}" cy="${h*0.28}" r="${w*0.14}" fill="${acc1}" opacity="0.58"/>
+              <circle cx="${w*0.59}" cy="${h*0.26}" r="${w*0.13}" fill="${bg}" opacity="0.92"/>
+              <path d="M${w*0.08} ${h*0.58} Q${w*0.44} ${h*0.36} ${w*0.88} ${h*0.54}" fill="none" stroke="${acc1}" stroke-width="2" opacity="0.48"/>
+              <circle cx="${w*0.22}" cy="${h*0.20}" r="2" fill="#fff" opacity="0.75"/>
+              <circle cx="${w*0.36}" cy="${h*0.14}" r="1.5" fill="#fff" opacity="0.6"/>
+              <circle cx="${w*0.82}" cy="${h*0.42}" r="2" fill="#fff" opacity="0.65"/>
+            `;
+            break;
+          default:
+            scene = `
+              <circle cx="${w*0.50}" cy="${h*0.36}" r="${w*0.25}" fill="${acc1}" opacity="0.22"/>
+              <line x1="0" y1="${h*0.64}" x2="${w}" y2="${h*0.64}" stroke="${acc1}" stroke-width="1.5" opacity="0.4"/>
+            `;
+        }
+
+        const safeTitle = escapeHtml(movie.title);
+        const safeCountry = escapeHtml(movie.countryLabel.toUpperCase());
+        const fontSize = wide ? 34 : (movie.title.length > 16 ? 21 : 25);
+        const titleLines = wrapTitle(safeTitle, wide ? 26 : 14);
+        const baseY = h - (wide ? 62 : 76) - (titleLines.length - 1) * (fontSize + 3);
+        const tspans = titleLines.map((ln, idx) =>
+          `<tspan x="${w / 2}" dy="${idx === 0 ? 0 : fontSize + 3}">${ln}</tspan>`
+        ).join('');
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle} poster">
+            <defs>
+              <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${bg}"/>
+                <stop offset="56%" stop-color="${acc2}" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#050608"/>
+              </linearGradient>
+              <linearGradient id="${gid}_fade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#000" stop-opacity="0.1"/>
+                <stop offset="55%" stop-color="#000" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#050608" stop-opacity="0.96"/>
+              </linearGradient>
+            </defs>
+            <rect width="${w}" height="${h}" fill="url(#${gid})"/>
+            ${scene}
+            <rect width="${w}" height="${h}" fill="url(#${gid}_fade)"/>
+            <text x="${w / 2}" y="${baseY - 22}" text-anchor="middle" fill="${acc1}" font-family="DM Sans, sans-serif" font-size="${wide ? 12 : 9.5}" font-weight="700" letter-spacing="2">${safeCountry}</text>
+            <text x="${w / 2}" y="${baseY}" text-anchor="middle" fill="#f7f7fa" font-family="Outfit, sans-serif" font-size="${fontSize}" font-weight="800" letter-spacing="-0.6">${tspans}</text>
+            <text x="${w / 2}" y="${h - 24}" text-anchor="middle" fill="rgba(255,255,255,0.52)" font-family="DM Sans, sans-serif" font-size="${wide ? 11.5 : 9.5}" font-weight="500" letter-spacing="0.6">${movie.year} · ${escapeHtml(movie.genre)} · ★ ${movie.rating}</text>
+          </svg>
+        `;
+      }
+
+      function wrapTitle(text, maxChars) {
+        if (text.length <= maxChars) return [text];
+        const words = text.split(' ');
+        const lines = [];
+        let cur = '';
+        words.forEach(word => {
+          if ((cur + ' ' + word).trim().length <= maxChars) {
+            cur = (cur + ' ' + word).trim();
+          } else {
+            if (cur) lines.push(cur);
+            cur = word;
+          }
+        });
+        if (cur) lines.push(cur);
+        return lines.slice(0, 3);
+      }
+
+      /* Render Poster Media (Flagship generated photo with SVG onerror fallback) */
+      function renderPosterInner(movie, wide) {
+        if (movie.posterImg) {
+          const fallbackData = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(buildPosterSVG(movie, wide).trim()).replace(/'/g, '%27');
+          return `<img src="${movie.posterImg}" alt="${escapeHtml(movie.title)} poster" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackData}'" />`;
+        }
+        return buildPosterSVG(movie, wide);
+      }
+
+      /* -------------------------------------------------------------------
+         TOAST NOTIFICATION
+         ------------------------------------------------------------------- */
+      function showToast(msg) {
+        const region = document.getElementById('toastRegion');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3100);
+      }
+
+      /* -------------------------------------------------------------------
+         COPY & NATIVE WEB SHARE API
+         ------------------------------------------------------------------- */
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isMobileLike() {
+        return window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      }
+
+      async function shareMovie(movie) {
+        const shareUrl = `${getAppBaseUrl()}?watch=${encodeURIComponent(movie.id)}&ref=${encodeURIComponent(state.referral.code)}`;
+        const message = `Watch this 🔥 on MovieVerse - ${movie.title} - ${shareUrl}`;
+
+        // Use native Web Share API on mobile / supported devices
+        if (navigator.share && (isMobileLike() || typeof navigator.share === 'function')) {
+          try {
+            await navigator.share({
+              title: `${movie.title} — MovieVerse`,
+              text: message,
+              url: shareUrl
+            });
+            state.shares[movie.id] = (state.shares[movie.id] || 0) + 1;
+            writeJSON(LS.shares, state.shares);
+            recordTaste(movie, 2);
+            showToast(`Shared "${movie.title}"!`);
+            refreshShareCountsInDOM(movie.id);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              // User cancelled native share sheet — do not count as shared
+              return;
+            }
+            // Fall through to clipboard copy fallback
+          }
+        }
+
+        const copied = await copyText(message);
+        state.shares[movie.id] = (state.shares[movie.id] || 0) + 1;
+        writeJSON(LS.shares, state.shares);
+        recordTaste(movie, 1);
+        showToast(copied ? `Copied: "Watch this 🔥 on MovieVerse - ${movie.title}"` : message);
+        refreshShareCountsInDOM(movie.id);
+      }
+
+      function refreshShareCountsInDOM(movieId) {
+        const movie = MOVIES.find(m => m.id === movieId);
+        if (!movie) return;
+        const el = document.getElementById('modalShareCount');
+        if (el && state.activeMovieId === movieId) {
+          el.textContent = fmtCount(getMovieShareCount(movie));
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         REFERRAL TRACKING & PROGRESS BAR (localStorage)
+         ------------------------------------------------------------------- */
+      function recordSuccessfulInvite(channelLabel) {
+        state.referral.successfulInvites = (state.referral.successfulInvites || 0) + 1;
+        state.referral.history = [
+          { channel: channelLabel, at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) },
+          ...(state.referral.history || [])
+        ].slice(0, 6);
+        writeJSON(LS.referral, state.referral);
+        updateReferralUI();
+
+        const count = state.referral.successfulInvites;
+        if (count >= REFERRAL_TARGET && !state.referral.rewardClaimed) {
+          showToast('Goal reached! Tap "Claim 7 Days Premium Free" to unlock ad-free viewing.');
+        } else {
+          showToast(`Invite sent via ${channelLabel}! Referral progress: ${Math.min(count, REFERRAL_TARGET)}/${REFERRAL_TARGET}`);
+        }
+      }
+
+      function updateReferralUI() {
+        const count = state.referral.successfulInvites || 0;
+        const capped = Math.min(count, REFERRAL_TARGET);
+        const pct = Math.round((capped / REFERRAL_TARGET) * 100);
+
+        const refDisplay = document.getElementById('refLinkDisplay');
+        if (refDisplay) refDisplay.textContent = getReferralUrl();
+
+        // Update modal progress
+        const mText = document.getElementById('inviteModalProgressText');
+        const mBar = document.getElementById('inviteModalProgressBar');
+        const mPct = document.getElementById('invitePercentText');
+        const mHint = document.getElementById('inviteRewardHint');
+        const claimBtn = document.getElementById('claimRewardBtn');
+        const hist = document.getElementById('inviteHistoryList');
+        const nativeLabel = document.getElementById('inviteNativeLabel');
+
+        if (nativeLabel) {
+          nativeLabel.textContent = navigator.share ? 'Share Invite (Native Share Sheet)' : 'Share Invite Link';
+        }
+        if (mText) mText.textContent = `${capped} / ${REFERRAL_TARGET} friends invited`;
+        if (mBar) mBar.style.width = `${pct}%`;
+        if (mPct) mPct.textContent = `${pct}%`;
+        if (mHint) {
+          if (state.referral.rewardClaimed) {
+            mHint.textContent = '7 Days Premium Free claimed!';
+          } else if (count >= REFERRAL_TARGET) {
+            mHint.textContent = 'Ready to unlock 7 Days Premium Free!';
+          } else {
+            const rem = REFERRAL_TARGET - count;
+            mHint.textContent = `${rem} more ${rem === 1 ? 'invite' : 'invites'} to unlock 7 Days Premium Free`;
+          }
+        }
+        if (claimBtn) {
+          if (state.referral.rewardClaimed) {
+            claimBtn.disabled = true;
+            claimBtn.textContent = '7 Days Premium Claimed';
+          } else if (count >= REFERRAL_TARGET) {
+            claimBtn.disabled = false;
+            claimBtn.textContent = 'Claim 7 Days Premium Free';
+          } else {
+            claimBtn.disabled = true;
+            claimBtn.textContent = `Invite ${REFERRAL_TARGET - count} More to Unlock Free Premium`;
+          }
+        }
+        if (hist) {
+          if ((state.referral.history || []).length === 0) {
+            hist.innerHTML = '<span>No invites sent yet. Share using any button above to track progress here.</span>';
+          } else {
+            hist.innerHTML = '<strong style="color:var(--ink-muted);margin-bottom:2px;">Recent successful invites</strong>' +
+              state.referral.history.map(item =>
+                `<div class="invite-history-item"><span>Shared via ${escapeHtml(item.channel)}</span><span class="tabular">${escapeHtml(item.at)}</span></div>`
+              ).join('');
+          }
+        }
+
+        // Update inline growth strip progress bar if present
+        const gText = document.getElementById('growthRefText');
+        const gBar = document.getElementById('growthRefBar');
+        if (gText) gText.textContent = `${capped} / ${REFERRAL_TARGET} friends`;
+        if (gBar) gBar.style.width = `${pct}%`;
+      }
+
+      async function handleInviteShare(channel) {
+        const refUrl = getReferralUrl();
+        const inviteMsg = `Join me on MovieVerse! ${APP_SLOGAN} Watch Nollywood, Hollywood, Bollywood, K-Drama, UK & Animation + save movies offline: ${refUrl}`;
+
+        if (channel === 'native') {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'MovieVerse — 7 Days Premium Free Invite',
+                text: inviteMsg,
+                url: refUrl
+              });
+              recordSuccessfulInvite('Native Share');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                return; // Cancelled by user — do not increment
+              }
+            }
+          }
+          const ok = await copyText(inviteMsg);
+          if (ok) recordSuccessfulInvite('Copy Link');
+          return;
+        }
+
+        if (channel === 'whatsapp') {
+          const wa = `https://wa.me/?text=${encodeURIComponent(inviteMsg)}`;
+          await copyText(inviteMsg);
+          const a = document.createElement('a');
+          a.href = wa;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          recordSuccessfulInvite('WhatsApp');
+          showToast('Opening WhatsApp — invite message also copied!');
+          return;
+        }
+
+        if (channel === 'tiktok') {
+          await copyText(inviteMsg);
+          recordSuccessfulInvite('TikTok');
+          showToast('Invite message copied for TikTok bio or DMs!');
+          return;
+        }
+
+        if (channel === 'instagram') {
+          await copyText(inviteMsg);
+          recordSuccessfulInvite('Instagram');
+          showToast('Invite link copied for Instagram Stories or DMs!');
+          return;
+        }
+
+        if (channel === 'copy' || channel === 'copyMsg') {
+          const ok = await copyText(channel === 'copy' ? refUrl : inviteMsg);
+          if (ok) recordSuccessfulInvite('Link Copy');
+          return;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         MY LIST & OFFLINE DOWNLOADS (localStorage)
+         ------------------------------------------------------------------- */
+      function toggleMyList(movieId) {
+        const movie = MOVIES.find(m => m.id === movieId);
+        if (!movie) return;
+        const idx = state.myList.indexOf(movieId);
+        if (idx >= 0) {
+          state.myList.splice(idx, 1);
+          showToast(`Removed "${movie.title}" from My List`);
+        } else {
+          state.myList.unshift(movieId);
+          recordTaste(movie, 2);
+          showToast(`Saved "${movie.title}" to My List`);
+        }
+        writeJSON(LS.myList, state.myList);
+        updateNavCounts();
+        renderCurrentView();
+        if (state.activeMovieId === movieId) openMovieModal(movieId, true);
+      }
+
+      function toggleOfflineDownload(movieId) {
+        const movie = MOVIES.find(m => m.id === movieId);
+        if (!movie) return;
+        if (state.downloads[movieId]) {
+          delete state.downloads[movieId];
+          writeJSON(LS.downloads, state.downloads);
+          showToast(`Removed "${movie.title}" from My Downloads`);
+          updateNavCounts();
+          renderCurrentView();
+          if (state.activeMovieId === movieId) openMovieModal(movieId, true);
+          return;
+        }
+
+        // Save full lightweight movie snapshot in localStorage for offline browsing
+        showToast(`Downloading "${movie.title}" (${movie.sizeMB} MB) for offline viewing...`);
+        setTimeout(() => {
+          state.downloads[movieId] = {
+            savedAt: Date.now(),
+            sizeMB: movie.sizeMB,
+            snapshot: {
+              id: movie.id,
+              title: movie.title,
+              country: movie.country,
+              countryLabel: movie.countryLabel,
+              genre: movie.genre,
+              year: movie.year,
+              rating: movie.rating,
+              duration: movie.duration,
+              director: movie.director,
+              cast: movie.cast,
+              synopsis: movie.synopsis,
+              palette: movie.palette,
+              motif: movie.motif,
+              sizeMB: movie.sizeMB
+            }
+          };
+          writeJSON(LS.downloads, state.downloads);
+          recordTaste(movie, 2);
+          showToast(`"${movie.title}" saved to My Downloads — ready offline!`);
+          updateNavCounts();
+          renderCurrentView();
+          if (state.activeMovieId === movieId) openMovieModal(movieId, true);
+        }, 420);
+      }
+
+      function updateNavCounts() {
+        const listN = state.myList.length;
+        const dlN = Object.keys(state.downloads).length;
+
+        const nL = document.getElementById('navMyListCount');
+        const nD = document.getElementById('navDownloadsCount');
+        if (nL) nL.textContent = listN ? `(${listN})` : '';
+        if (nD) nD.textContent = dlN ? `(${dlN})` : '';
+
+        const mL = document.getElementById('mobMyListCount');
+        const mD = document.getElementById('mobDownloadsCount');
+        if (mL) { mL.hidden = listN === 0; mL.textContent = listN; }
+        if (mD) { mD.hidden = dlN === 0; mD.textContent = dlN; }
+      }
+
+      /* -------------------------------------------------------------------
+         RENDER HERO, FILTERS, CARDS & ROWS
+         ------------------------------------------------------------------- */
+      function renderHero() {
+        const heroEl = document.getElementById('heroSection');
+        if (state.view !== 'home' || state.search.trim()) {
+          heroEl.style.display = 'none';
+          return;
+        }
+        heroEl.style.display = 'flex';
+        const featured = MOVIES[0]; // Lagos Noir
+        const isSaved = Boolean(state.downloads[featured.id]);
+
+        heroEl.innerHTML = `
+          <div class="hero-media">
+            <img src="${HERO_BANNER_IMG}" alt="MovieVerse global cinema skyline" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+          </div>
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <p class="hero-slogan">${APP_SLOGAN}</p>
+            <h1 class="hero-title">${escapeHtml(featured.title)}</h1>
+            <div class="hero-meta">
+              <span>${escapeHtml(featured.countryLabel)}</span>
+              <span class="meta-sep">·</span>
+              <span>${escapeHtml(featured.genre)}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">${featured.year}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">${featured.duration}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">★ ${featured.rating}</span>
+            </div>
+            <p class="hero-synopsis">${escapeHtml(featured.synopsis)}</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-play" data-play-hero="${featured.id}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Watch Now</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-dl="${featured.id}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>${isSaved ? 'Saved Offline' : 'Download'}</span>
+              </button>
+              <button type="button" class="btn btn-secondary" data-share="${featured.id}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                <span>Share</span>
+              </button>
+              <button type="button" class="btn btn-gold-lg" data-open="premiumModal">
+                Go Premium - No Ads + Early Access
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFilters() {
+        const filtersSec = document.getElementById('filtersSection');
+        filtersSec.style.display = (state.view === 'home') ? 'block' : 'none';
+
+        document.getElementById('countryFilters').innerHTML = COUNTRIES.map(c => `
+          <button type="button" class="filter-btn ${state.country === c.id ? 'active' : ''}" data-country="${c.id}">${escapeHtml(c.label)}</button>
+        `).join('');
+
+        document.getElementById('genreFilters').innerHTML = GENRES.map(g => `
+          <button type="button" class="filter-btn genre ${state.genre === g ? 'active' : ''}" data-genre="${escapeHtml(g)}">${escapeHtml(g)}</button>
+        `).join('');
+      }
+
+      function movieCardHTML(movie, showProgress) {
+        const inList = state.myList.includes(movie.id);
+        const isDl = Boolean(state.downloads[movie.id]);
+        const cw = state.continueWatching[movie.id];
+        const corner = isDl
+          ? '<span class="poster-corner-note offline-saved">OFFLINE</span>'
+          : (movie.earlyAccess && !isPremiumActive()
+              ? '<span class="poster-corner-note">EARLY ACCESS</span>'
+              : '');
+
+        return `
+          <article class="movie-card" data-open-movie="${movie.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(movie.title)}">
+            <div class="poster-frame">
+              ${renderPosterInner(movie, false)}
+              <div class="poster-gradient"></div>
+              ${corner}
+              <div class="poster-quick-actions">
+                <button type="button" class="quick-ico ${inList ? 'is-active' : ''}" data-list="${movie.id}" title="${inList ? 'Remove from My List' : 'Add to My List'}" aria-label="${inList ? 'Remove from My List' : 'Add to My List'}">
+                  ${inList
+                    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'}
+                </button>
+                <button type="button" class="quick-ico ${isDl ? 'is-active' : ''}" data-dl="${movie.id}" title="${isDl ? 'Remove offline copy' : 'Download offline'}" aria-label="${isDl ? 'Remove offline copy' : 'Download offline'}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+                <button type="button" class="quick-ico" data-share="${movie.id}" title="Share movie" aria-label="Share ${escapeHtml(movie.title)}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+              </div>
+              ${showProgress && cw ? `<div class="poster-progress"><span style="width:${Math.min(100, Math.round(cw.pct))}%"></span></div>` : ''}
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">${escapeHtml(movie.title)}</h3>
+              <p class="card-meta tabular">${escapeHtml(movie.countryLabel.split(' · ')[0])} · ${escapeHtml(movie.genre)} · ${movie.year}</p>
+            </div>
+          </article>
+        `;
+      }
+
+      function top10RowHTML(id, title, list) {
+        if (!list.length) return '';
+        return `
+          <section class="catalog-section" aria-label="${escapeHtml(title)}">
+            <div class="section-head">
+              <h2 class="section-title">${escapeHtml(title)}</h2>
+              <span class="section-meta tabular">Top ${list.length}</span>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="row-arrow prev" data-scroll="${id}" data-dir="-1" aria-label="Scroll left">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <div class="movie-row no-scrollbar" id="${id}">
+                ${list.map((m, i) => `
+                  <article class="top10-card" data-open-movie="${m.id}" tabindex="0" role="button" aria-label="#${i + 1} ${escapeHtml(m.title)}">
+                    <span class="rank-num tabular" aria-hidden="true">${i + 1}</span>
+                    <div class="top10-inner">
+                      <div class="poster-frame">
+                        ${renderPosterInner(m, false)}
+                        <div class="poster-gradient"></div>
+                      </div>
+                      <div class="card-info">
+                        <h3 class="card-title">${escapeHtml(m.title)}</h3>
+                        <p class="card-meta tabular">${escapeHtml(m.genre)} · ★ ${m.rating}</p>
+                      </div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+              <button type="button" class="row-arrow next" data-scroll="${id}" data-dir="1" aria-label="Scroll right">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      function carouselRowHTML(id, title, list, metaText, showProgress) {
+        if (!list.length) return '';
+        return `
+          <section class="catalog-section" aria-label="${escapeHtml(title)}">
+            <div class="section-head">
+              <h2 class="section-title">${escapeHtml(title)}</h2>
+              <span class="section-meta tabular">${escapeHtml(metaText || `${list.length} films`)}</span>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="row-arrow prev" data-scroll="${id}" data-dir="-1" aria-label="Scroll left">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <div class="movie-row no-scrollbar" id="${id}">
+                ${list.map(m => movieCardHTML(m, showProgress)).join('')}
+              </div>
+              <button type="button" class="row-arrow next" data-scroll="${id}" data-dir="1" aria-label="Scroll right">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      function inFeedAdHTML(slotLabel) {
+        return `
+          <div class="infeed-ad-wrap">
+            <aside class="infeed-ad" aria-label="Advertisement slot">
+              <div class="infeed-ad-left">
+                <span class="ad-label">Advertisement · ${escapeHtml(slotLabel)}</span>
+                <strong>Your brand could be seen here between trending movie rows.</strong>
+                <span>AdSense-ready responsive slot — automatically hidden for Premium subscribers.</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="top-ad-cta" data-open="adModal">Advertise Here</button>
+                <button type="button" class="btn-gold-sm" data-open="premiumModal">Remove Ads</button>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function getTop10Nigeria() {
+        return MOVIES.filter(m => m.ngRank != null).sort((a, b) => a.ngRank - b.ngRank);
+      }
+      function getTop10USA() {
+        return MOVIES.filter(m => m.usRank != null).sort((a, b) => a.usRank - b.usRank);
+      }
+      function getTop10Worldwide() {
+        return MOVIES.filter(m => m.worldRank != null).sort((a, b) => a.worldRank - b.worldRank);
+      }
+      function getMostShared() {
+        return [...MOVIES].sort((a, b) => getMovieShareCount(b) - getMovieShareCount(a)).slice(0, 12);
+      }
+      function getRecommended() {
+        const gScores = state.taste.genres || {};
+        const cScores = state.taste.countries || {};
+        return [...MOVIES]
+          .sort((a, b) => {
+            const sa = (gScores[a.genre] || 0) * 2 + (cScores[a.country] || 0) * 1.5 + parseFloat(a.rating);
+            const sb = (gScores[b.genre] || 0) * 2 + (cScores[b.country] || 0) * 1.5 + parseFloat(b.rating);
+            return sb - sa;
+          })
+          .slice(0, 12);
+      }
+
+      function getFilteredMovies() {
+        const q = state.search.trim().toLowerCase();
+        return MOVIES.filter(m => {
+          if (state.country !== 'ALL' && m.country !== state.country) return false;
+          if (state.genre !== 'All Genres' && m.genre !== state.genre && !m.tags.includes(state.genre)) return false;
+          if (q) {
+            const hay = `${m.title} ${m.countryLabel} ${m.genre} ${m.tags.join(' ')} ${m.director} ${m.cast} ${m.year} ${m.synopsis}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderHomeView() {
+        const app = document.getElementById('appView');
+        const isFiltering = state.country !== 'ALL' || state.genre !== 'All Genres' || state.search.trim() !== '';
+
+        if (isFiltering) {
+          const results = getFilteredMovies();
+          const cObj = COUNTRIES.find(c => c.id === state.country);
+          const heading = state.search.trim()
+            ? `Search results for "${state.search.trim()}"`
+            : `${cObj ? cObj.label : 'Worldwide'} · ${state.genre}`;
+
+          app.innerHTML = `
+            <section class="catalog-grid-wrap">
+              <div class="view-header">
+                <div>
+                  <h2 class="view-title">${escapeHtml(heading)}</h2>
+                  <p class="view-sub tabular">${results.length} ${results.length === 1 ? 'movie' : 'movies'} found</p>
+                </div>
+                <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+              </div>
+              ${results.length
+                ? `<div class="movie-grid">${results.map(m => movieCardHTML(m, true)).join('')}</div>`
+                : `<div class="empty-state">
+                     <h3>No matching films</h3>
+                     <p>Try clearing your search or choosing another country or genre.</p>
+                     <button type="button" class="btn btn-gold-lg" id="resetFiltersBtnEmpty">Browse All 50 Movies</button>
+                   </div>`
+              }
+            </section>
+          `;
+          return;
+        }
+
+        const cwIds = Object.keys(state.continueWatching).sort(
+          (a, b) => (state.continueWatching[b].updatedAt || 0) - (state.continueWatching[a].updatedAt || 0)
+        );
+        const cwMovies = cwIds.map(id => MOVIES.find(m => m.id === id)).filter(Boolean);
+        const myListMovies = state.myList.map(id => MOVIES.find(m => m.id === id)).filter(Boolean);
+
+        const refCount = Math.min(state.referral.successfulInvites || 0, REFERRAL_TARGET);
+        const refPct = Math.round((refCount / REFERRAL_TARGET) * 100);
+
+        app.innerHTML = `
+          <!-- Growth & Monetization Strip -->
+          <div class="growth-strip">
+            <div class="growth-card gold-card">
+              <div>
+                <h2 class="growth-title">Go Premium — No Ads + Early Access</h2>
+                <p class="growth-sub">Nigeria: <strong class="tabular">₦1,500 / mo</strong> (Flutterwave / Paystack) · Worldwide: <strong class="tabular">$2 / mo</strong> (Flutterwave / Stripe).</p>
+              </div>
+              <div class="growth-actions">
+                <button type="button" class="btn btn-gold-lg" data-open="premiumModal">Go Premium - No Ads + Early Access</button>
+              </div>
+            </div>
+            <div class="growth-card">
+              <div>
+                <h2 class="growth-title">Invite Friends — Get 7 Days Premium Free</h2>
+                <p class="growth-sub">Share MovieVerse on WhatsApp, TikTok, or Instagram and watch your progress bar unlock a free week.</p>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-head">
+                  <span>Referral progress</span>
+                  <strong class="tabular" id="growthRefText">${refCount} / ${REFERRAL_TARGET} friends</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="growthRefBar" style="width:${refPct}%"></div>
+                </div>
+              </div>
+              <div class="growth-actions">
+                <button type="button" class="btn btn-secondary" data-open="inviteModal">Invite Friends</button>
+              </div>
+            </div>
+          </div>
+
+          ${cwMovies.length ? carouselRowHTML('rowCW', 'Continue Watching', cwMovies, `${cwMovies.length} in progress`, true) : ''}
+          ${myListMovies.length ? carouselRowHTML('rowML', 'My List', myListMovies, `${myListMovies.length} saved`, false) : ''}
+
+          ${top10RowHTML('rowTopNG', 'Top 10 in Nigeria Today', getTop10Nigeria())}
+          ${inFeedAdHTML('Google AdSense Slot 1')}
+          ${top10RowHTML('rowTopUS', 'Top 10 in USA Today', getTop10USA())}
+          ${top10RowHTML('rowTopWW', 'Top 10 Worldwide Today', getTop10Worldwide())}
+          ${inFeedAdHTML('Google AdSense Slot 2')}
+          ${carouselRowHTML('rowShared', 'Most Shared This Week', getMostShared(), 'Updated live', false)}
+          ${carouselRowHTML('rowRec', 'You May Also Like', getRecommended(), 'Picked for your taste', false)}
+          ${carouselRowHTML('rowNolly', 'Nollywood (Nigeria)', MOVIES.filter(m => m.country === 'nollywood'), '10 films', false)}
+          ${carouselRowHTML('rowBolly', 'Bollywood (India)', MOVIES.filter(m => m.country === 'bollywood'), '8 films', false)}
+          ${carouselRowHTML('rowKdrama', 'K-Drama (Korea)', MOVIES.filter(m => m.country === 'kdrama'), '8 films', false)}
+          ${carouselRowHTML('rowUK', 'UK Movies', MOVIES.filter(m => m.country === 'uk'), '7 films', false)}
+          ${carouselRowHTML('rowAnim', 'Animation / Cartoon', MOVIES.filter(m => m.country === 'animation'), '7 films', false)}
+        `;
+      }
+
+      function renderTop10View() {
+        const app = document.getElementById('appView');
+        app.innerHTML = `
+          <section class="catalog-grid-wrap" style="padding-bottom:6px;">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Global Top 10 Charts</h1>
+                <p class="view-sub">Daily rankings across Nigeria, USA, Worldwide, and our most shared releases this week.</p>
+              </div>
+              <button type="button" class="btn btn-gold-lg" data-open="premiumModal">Go Premium - No Ads + Early Access</button>
+            </div>
+          </section>
+          ${top10RowHTML('chartNG', 'Top 10 in Nigeria Today', getTop10Nigeria())}
+          ${top10RowHTML('chartUS', 'Top 10 in USA Today', getTop10USA())}
+          ${top10RowHTML('chartWW', 'Top 10 Worldwide Today', getTop10Worldwide())}
+          ${inFeedAdHTML('Charts Ad Slot')}
+          ${carouselRowHTML('chartShared', 'Most Shared This Week', getMostShared(), 'Live share leaderboard', false)}
+        `;
+      }
+
+      function renderMyListView() {
+        const app = document.getElementById('appView');
+        const list = state.myList.map(id => MOVIES.find(m => m.id === id)).filter(Boolean);
+        app.innerHTML = `
+          <section class="catalog-grid-wrap">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">My List</h1>
+                <p class="view-sub tabular">${list.length} ${list.length === 1 ? 'movie' : 'movies'} saved on this device</p>
+              </div>
+              <button type="button" class="btn btn-secondary" data-view="home">Discover More</button>
+            </div>
+            ${list.length
+              ? `<div class="movie-grid">${list.map(m => movieCardHTML(m, true)).join('')}</div>`
+              : `<div class="empty-state">
+                   <h3>Your watchlist is empty</h3>
+                   <p>Tap the + button on any poster to build your personal global movie lineup.</p>
+                   <button type="button" class="btn btn-gold-lg" data-view="home">Browse 50 Movies</button>
+                 </div>`
+            }
+          </section>
+        `;
+      }
+
+      function renderDownloadsView() {
+        const app = document.getElementById('appView');
+        let entries = Object.values(state.downloads);
+        if (state.downloadsSort === 'size') {
+          entries.sort((a, b) => (b.sizeMB || 0) - (a.sizeMB || 0));
+        } else {
+          entries.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+        }
+
+        const totalMB = entries.reduce((sum, e) => sum + (e.sizeMB || 0), 0);
+        const totalGB = (totalMB / 1024).toFixed(2);
+        const pct = Math.min(100, Math.round((totalMB / MAX_OFFLINE_QUOTA_MB) * 100));
+        const movies = entries
+          .map(e => MOVIES.find(m => m.id === e.snapshot.id) || e.snapshot)
+          .filter(Boolean);
+
+        app.innerHTML = `
+          <section class="catalog-grid-wrap">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">My Downloads</h1>
+                <p class="view-sub">Movies saved to your browser for offline browsing — ${navigator.onLine ? 'Online & synced' : 'Offline mode active'}.</p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" data-view="home">Browse Catalog</button>
+              </div>
+            </div>
+
+            <div class="storage-panel">
+              <div class="storage-metrics">
+                <div class="storage-row">
+                  <span>Offline Vault (<strong class="tabular">${movies.length}</strong> saved)</span>
+                  <span class="tabular"><strong>${totalGB} GB</strong> of 5.00 GB</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div class="storage-controls">
+                <select id="dlSortSelect" class="text-input" style="width:auto;min-height:40px;padding:0 12px;" aria-label="Sort downloads">
+                  <option value="recent" ${state.downloadsSort === 'recent' ? 'selected' : ''}>Recently Saved</option>
+                  <option value="size" ${state.downloadsSort === 'size' ? 'selected' : ''}>Largest First</option>
+                </select>
+                ${movies.length ? `
+                  <button type="button" class="btn btn-secondary" id="clearDownloadsBtn" style="min-height:40px;padding:0 14px;${state.clearConfirmArmed ? 'border-color:var(--crimson);color:#ff9b95;' : ''}">
+                    ${state.clearConfirmArmed ? 'Tap Again to Clear All' : 'Clear All'}
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            ${movies.length
+              ? `<div class="movie-grid">${movies.map(m => movieCardHTML(m, true)).join('')}</div>`
+              : `<div class="empty-state">
+                   <h3>No offline downloads yet</h3>
+                   <p>Tap the download icon on any movie to save it inside My Downloads so you can browse and play your collection without an internet connection.</p>
+                   <button type="button" class="btn btn-gold-lg" data-view="home">Find Movies to Download</button>
+                 </div>`
+            }
+          </section>
+        `;
+      }
+
+      function renderCurrentView() {
+        renderHero();
+        renderFilters();
+        if (state.view === 'top10') renderTop10View();
+        else if (state.view === 'mylist') renderMyListView();
+        else if (state.view === 'downloads') renderDownloadsView();
+        else renderHomeView();
+
+        document.querySelectorAll('[data-view]').forEach(btn => {
+          const v = btn.getAttribute('data-view');
+          if (btn.classList.contains('nav-link') || btn.classList.contains('mobile-tab')) {
+            btn.classList.toggle('active', v === state.view);
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         MOVIE DETAIL MODAL + CINEMATIC PREVIEW PLAYER + COMMENTS + REACTIONS
+         ------------------------------------------------------------------- */
+      function stopPlayerAudio() {
+        if (state.audioNodes) {
+          try { state.audioNodes.gain.gain.setTargetAtTime(0, state.audioCtx.currentTime, 0.08); } catch (e) {}
+          try { state.audioNodes.osc1.stop(state.audioCtx.currentTime + 0.15); } catch (e) {}
+          try { state.audioNodes.osc2.stop(state.audioCtx.currentTime + 0.15); } catch (e) {}
+          state.audioNodes = null;
+        }
+      }
+
+      function startPlayerAudio() {
+        if (!state.audioOn) return;
+        try {
+          if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+          stopPlayerAudio();
+          const osc1 = state.audioCtx.createOscillator();
+          const osc2 = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.value = 110;
+          osc2.frequency.value = 164.8;
+          gain.gain.value = 0.001;
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc1.start();
+          osc2.start();
+          gain.gain.setTargetAtTime(0.035, state.audioCtx.currentTime, 0.4);
+          state.audioNodes = { osc1, osc2, gain };
+        } catch (e) {}
+      }
+
+      function pausePlayer() {
+        state.playerPlaying = false;
+        clearInterval(state.playerTimer);
+        state.playerTimer = null;
+        stopPlayerAudio();
+        const st = document.getElementById('playerStage');
+        if (st) st.classList.remove('playing');
+        const cap = document.getElementById('playerCaption');
+        if (cap) cap.classList.remove('show');
+        const pb = document.getElementById('playerPlayLabel');
+        if (pb) pb.textContent = 'Play';
+      }
+
+      function updatePlayerCaption(movie) {
+        const cap = document.getElementById('playerCaption');
+        if (!cap) return;
+        if (!state.captionsOn || !state.playerPlaying) {
+          cap.classList.remove('show');
+          return;
+        }
+        const lines = [
+          `"${movie.title}" — ${movie.countryLabel}`,
+          movie.synopsis.split('. ')[0] + '.',
+          `Directed by ${movie.director} · Starring ${movie.cast.split(',')[0]}.`,
+          APP_SLOGAN
+        ];
+        const idx = Math.floor((state.playerPct / 100) * lines.length) % lines.length;
+        cap.textContent = lines[idx];
+        cap.classList.add('show');
+      }
+
+      function startPlayer(movie) {
+        state.playerPlaying = true;
+        const st = document.getElementById('playerStage');
+        if (st) st.classList.add('playing');
+        const pb = document.getElementById('playerPlayLabel');
+        if (pb) pb.textContent = 'Pause';
+        startPlayerAudio();
+        updatePlayerCaption(movie);
+        recordTaste(movie, 3);
+
+        clearInterval(state.playerTimer);
+        state.playerTimer = setInterval(() => {
+          state.playerPct = Math.min(100, state.playerPct + 0.65);
+          const fill = document.getElementById('scrubFill');
+          const timeEl = document.getElementById('playerTimeLabel');
+          if (fill) fill.style.width = state.playerPct + '%';
+          if (timeEl) {
+            const totalSec = 150;
+            const cur = Math.floor((state.playerPct / 100) * totalSec);
+            timeEl.textContent = `${fmtSec(cur)} / ${fmtSec(totalSec)}`;
+          }
+          state.continueWatching[movie.id] = { pct: state.playerPct, updatedAt: Date.now() };
+          writeJSON(LS.continueWatching, state.continueWatching);
+          updatePlayerCaption(movie);
+          if (state.playerPct >= 100) {
+            state.playerPct = 0;
+            pausePlayer();
+          }
+        }, 300);
+      }
+
+      function fmtSec(s) {
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      function openMovieModal(movieId, preservePlayerState) {
+        const movie = MOVIES.find(m => m.id === movieId) || (state.downloads[movieId] && state.downloads[movieId].snapshot);
+        if (!movie) return;
+
+        const wasSame = state.activeMovieId === movieId && preservePlayerState;
+        state.activeMovieId = movieId;
+        if (!wasSame) {
+          pausePlayer();
+          const saved = state.continueWatching[movie.id];
+          state.playerPct = saved ? Math.min(96, saved.pct) : 0;
+        }
+
+        const inList = state.myList.includes(movie.id);
+        const isDl = Boolean(state.downloads[movie.id]);
+        const rx = getReactions(movie);
+        const userRx = state.userReactions[movie.id] || [];
+        const comments = getMovieComments(movie.id);
+        const isLocked = movie.earlyAccess && !isPremiumActive();
+
+        const sheet = document.getElementById('movieModalSheet');
+        sheet.innerHTML = `
+          <button type="button" class="modal-close" data-close="movieModal" aria-label="Close movie details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+
+          <div class="player-stage ${state.playerPlaying ? 'playing' : ''}" id="playerStage">
+            <div class="player-canvas">
+              ${movie.posterImg ? renderPosterInner(movie, true) : buildPosterSVG(movie, true)}
+            </div>
+            <div class="player-overlay-copy">
+              <button type="button" class="player-center-btn" id="playerCenterBtn" aria-label="${isLocked ? 'Unlock Early Access' : 'Play preview'}">
+                ${isLocked
+                  ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'
+                  : '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>'}
+              </button>
+            </div>
+            <div class="player-caption" id="playerCaption"></div>
+            <div class="player-controls">
+              <div class="scrub-bar" id="scrubBar" role="slider" aria-label="Seek timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(state.playerPct)}">
+                <div class="scrub-fill" id="scrubFill" style="width:${state.playerPct}%"></div>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-left">
+                  <button type="button" class="ctrl-btn" id="playerToggleBtn">
+                    <span id="playerPlayLabel">${state.playerPlaying ? 'Pause' : 'Play'}</span>
+                  </button>
+                  <span class="tabular" id="playerTimeLabel">${fmtSec(Math.floor((state.playerPct / 100) * 150))} / 2:30</span>
+                </div>
+                <div class="ctrl-right">
+                  <button type="button" class="ctrl-btn ${state.captionsOn ? 'on' : ''}" id="captionsToggleBtn">CC</button>
+                  <button type="button" class="ctrl-btn ${state.audioOn ? 'on' : ''}" id="audioToggleBtn">${state.audioOn ? 'Sound On' : 'Sound Off'}</button>
+                  <span>${isDl ? 'Offline Ready' : 'Preview'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-body">
+            <h2 class="modal-title" id="movieModalTitle">${escapeHtml(movie.title)}</h2>
+            <div class="modal-meta">
+              <span>${escapeHtml(movie.countryLabel)}</span>
+              <span class="meta-sep">·</span>
+              <span>${escapeHtml(movie.genre)}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">${movie.year}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">${escapeHtml(movie.duration)}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular">★ ${movie.rating}</span>
+              <span class="meta-sep">·</span>
+              <span class="tabular"><span id="modalShareCount">${fmtCount(getMovieShareCount(movie))}</span> shares</span>
+              ${isDl ? '<span class="meta-sep">·</span><span class="offline-note">Saved in My Downloads</span>' : ''}
+              ${isLocked ? '<span class="meta-sep">·</span><span class="early-note">Early Access · Premium</span>' : ''}
+            </div>
+
+            <p class="modal-synopsis">${escapeHtml(movie.synopsis)}</p>
+            <p class="credits-line">
+              <strong>Director:</strong> ${escapeHtml(movie.director)} &nbsp;·&nbsp;
+              <strong>Cast:</strong> ${escapeHtml(movie.cast)} &nbsp;·&nbsp;
+              <strong>Offline size:</strong> <span class="tabular">${movie.sizeMB || 520} MB</span>
+            </p>
+
+            <div class="modal-actions">
+              ${isLocked
+                ? `<button type="button" class="btn btn-gold-lg" data-open="premiumModal">Unlock Early Access</button>`
+                : `<button type="button" class="btn btn-play" id="modalPlayBtn">${state.playerPct > 2 ? 'Resume Watching' : 'Watch Trailer'}</button>`}
+              <button type="button" class="btn btn-secondary" data-list="${movie.id}">
+                ${inList ? 'In My List' : '+ My List'}
+              </button>
+              <button type="button" class="btn btn-secondary" data-dl="${movie.id}" style="${isDl ? 'border-color:rgba(52,199,123,0.45);color:#7ee3ad;' : ''}">
+                ${isDl ? 'Saved Offline ✓' : 'Download Offline'}
+              </button>
+              <button type="button" class="btn btn-secondary" data-share="${movie.id}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                <span>Share</span>
+              </button>
+            </div>
+
+            <!-- Emoji Reactions -->
+            <div class="reactions-block">
+              <h3 class="sub-heading">Quick Reactions</h3>
+              <div class="reaction-row">
+                ${REACTION_EMOJIS.map(em => `
+                  <button type="button" class="reaction-btn ${userRx.includes(em) ? 'reacted' : ''}" data-react="${em}" data-movie="${movie.id}">
+                    <span aria-hidden="true">${em}</span>
+                    <span class="reaction-count tabular">${fmtCount(rx[em] || 0)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Comments -->
+            <div>
+              <h3 class="sub-heading">Comments (${comments.length})</h3>
+              <form class="comment-form" id="commentForm">
+                <div class="comment-row-top">
+                  <input type="text" class="text-input" id="commentAuthor" placeholder="Your name (optional)" maxlength="40" />
+                  <input type="text" class="text-input" id="commentBody" placeholder="Drop your reaction or review..." maxlength="280" required />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-secondary" style="min-height:38px;padding:0 16px;">Post Comment</button>
+                </div>
+              </form>
+              <div class="comment-list" id="commentList">
+                ${comments.map(c => `
+                  <div class="comment-item">
+                    <div class="comment-head">
+                      <span class="comment-author">${escapeHtml(c.author)}</span>
+                      <span class="comment-time">${escapeHtml(c.time)}</span>
+                    </div>
+                    <p class="comment-text">${escapeHtml(c.text)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('movieModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // Wire player buttons
+        const togglePlay = () => {
+          if (isLocked) {
+            openModal('premiumModal');
+            return;
+          }
+          if (state.playerPlaying) pausePlayer();
+          else startPlayer(movie);
+        };
+        const pcBtn = document.getElementById('playerCenterBtn');
+        const ptBtn = document.getElementById('playerToggleBtn');
+        const mpBtn = document.getElementById('modalPlayBtn');
+        if (pcBtn) pcBtn.addEventListener('click', togglePlay);
+        if (ptBtn) ptBtn.addEventListener('click', togglePlay);
+        if (mpBtn) mpBtn.addEventListener('click', togglePlay);
+
+        const capBtn = document.getElementById('captionsToggleBtn');
+        if (capBtn) capBtn.addEventListener('click', () => {
+          state.captionsOn = !state.captionsOn;
+          capBtn.classList.toggle('on', state.captionsOn);
+          updatePlayerCaption(movie);
+        });
+
+        const audBtn = document.getElementById('audioToggleBtn');
+        if (audBtn) audBtn.addEventListener('click', () => {
+          state.audioOn = !state.audioOn;
+          audBtn.classList.toggle('on', state.audioOn);
+          audBtn.textContent = state.audioOn ? 'Sound On' : 'Sound Off';
+          if (state.audioOn && state.playerPlaying) startPlayerAudio();
+          else stopPlayerAudio();
+        });
+
+        const scrub = document.getElementById('scrubBar');
+        if (scrub) scrub.addEventListener('click', e => {
+          const rect = scrub.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          state.playerPct = ratio * 100;
+          const fill = document.getElementById('scrubFill');
+          if (fill) fill.style.width = state.playerPct + '%';
+          const timeEl = document.getElementById('playerTimeLabel');
+          if (timeEl) timeEl.textContent = `${fmtSec(Math.floor(ratio * 150))} / 2:30`;
+          state.continueWatching[movie.id] = { pct: state.playerPct, updatedAt: Date.now() };
+          writeJSON(LS.continueWatching, state.continueWatching);
+          updatePlayerCaption(movie);
+        });
+
+        // Wire reactions
+        sheet.querySelectorAll('[data-react]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const em = btn.getAttribute('data-react');
+            const cur = state.userReactions[movie.id] || [];
+            const rObj = getReactions(movie);
+            if (cur.includes(em)) {
+              state.userReactions[movie.id] = cur.filter(x => x !== em);
+              rObj[em] = Math.max(0, (rObj[em] || 1) - 1);
+            } else {
+              state.userReactions[movie.id] = [...cur, em];
+              rObj[em] = (rObj[em] || 0) + 1;
+              recordTaste(movie, 1);
+            }
+            writeJSON(LS.reactions, state.reactions);
+            writeJSON(LS.userReactions, state.userReactions);
+            btn.classList.toggle('reacted', state.userReactions[movie.id].includes(em));
+            btn.querySelector('.reaction-count').textContent = fmtCount(rObj[em]);
+          });
+        });
+
+        // Wire comment form
+        const form = document.getElementById('commentForm');
+        if (form) {
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            const author = document.getElementById('commentAuthor').value.trim() || 'Viewer';
+            const text = document.getElementById('commentBody').value.trim();
+            if (!text) return;
+            const list = state.comments[movie.id] || [];
+            list.unshift({ author, time: 'Just now', text });
+            state.comments[movie.id] = list;
+            writeJSON(LS.comments, state.comments);
+            recordTaste(movie, 2);
+            showToast('Comment posted!');
+            openMovieModal(movie.id, true);
+          });
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         MODAL CONTROLS
+         ------------------------------------------------------------------- */
+      function openModal(id) {
+        if (id === 'inviteModal') updateReferralUI();
+        if (id === 'premiumModal') syncPremiumUI();
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        if (id === 'movieModal') {
+          pausePlayer();
+          state.activeMovieId = null;
+          renderCurrentView(); // reflect Continue Watching update
+        }
+        const anyOpen = document.querySelector('.modal-backdrop.open');
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      /* -------------------------------------------------------------------
+         GLOBAL EVENT DELEGATION
+         ------------------------------------------------------------------- */
+      document.addEventListener('click', e => {
+        const target = e.target;
+
+        // Open modal buttons
+        const openBtn = target.closest('[data-open]');
+        if (openBtn) {
+          e.stopPropagation();
+          openModal(openBtn.getAttribute('data-open'));
+          return;
+        }
+
+        // Close modal buttons
+        const closeBtn = target.closest('[data-close]');
+        if (closeBtn) {
+          e.stopPropagation();
+          closeModal(closeBtn.getAttribute('data-close'));
+          return;
+        }
+
+        // Backdrop click closes modal
+        if (target.classList.contains('modal-backdrop')) {
+          closeModal(target.id);
+          return;
+        }
+
+        // Quick Share
+        const shareBtn = target.closest('[data-share]');
+        if (shareBtn) {
+          e.stopPropagation();
+          const id = shareBtn.getAttribute('data-share');
+          const movie = MOVIES.find(m => m.id === id) || (state.downloads[id] && state.downloads[id].snapshot);
+          if (movie) shareMovie(movie);
+          return;
+        }
+
+        // Quick My List
+        const listBtn = target.closest('[data-list]');
+        if (listBtn) {
+          e.stopPropagation();
+          toggleMyList(listBtn.getAttribute('data-list'));
+          return;
+        }
+
+        // Quick Offline Download
+        const dlBtn = target.closest('[data-dl]');
+        if (dlBtn) {
+          e.stopPropagation();
+          toggleOfflineDownload(dlBtn.getAttribute('data-dl'));
+          return;
+        }
+
+        // Hero Watch Now
+        const heroPlay = target.closest('[data-play-hero]');
+        if (heroPlay) {
+          const id = heroPlay.getAttribute('data-play-hero');
+          openMovieModal(id, false);
+          const m = MOVIES.find(x => x.id === id);
+          if (m && (!m.earlyAccess || isPremiumActive())) startPlayer(m);
+          return;
+        }
+
+        // Row arrow scroll
+        const scrollBtn = target.closest('[data-scroll]');
+        if (scrollBtn) {
+          const el = document.getElementById(scrollBtn.getAttribute('data-scroll'));
+          const dir = Number(scrollBtn.getAttribute('data-dir')) || 1;
+          if (el) el.scrollBy({ left: dir * Math.max(360, el.clientWidth * 0.72), behavior: 'smooth' });
+          return;
+        }
+
+        // View switch
+        const viewBtn = target.closest('[data-view]');
+        if (viewBtn) {
+          state.view = viewBtn.getAttribute('data-view');
+          state.clearConfirmArmed = false;
+          renderCurrentView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        // Country filter
+        const countryBtn = target.closest('[data-country]');
+        if (countryBtn) {
+          state.country = countryBtn.getAttribute('data-country');
+          renderFilters();
+          renderCurrentView();
+          return;
+        }
+
+        // Genre filter
+        const genreBtn = target.closest('[data-genre]');
+        if (genreBtn) {
+          state.genre = genreBtn.getAttribute('data-genre');
+          renderFilters();
+          renderCurrentView();
+          return;
+        }
+
+        // Reset Filters
+        if (target.closest('#resetFiltersBtn') || target.closest('#resetFiltersBtnEmpty')) {
+          state.country = 'ALL';
+          state.genre = 'All Genres';
+          state.search = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('searchClearBtn').hidden = true;
+          renderCurrentView();
+          return;
+        }
+
+        // Clear All Downloads (inline two-step confirm — never window.confirm)
+        if (target.closest('#clearDownloadsBtn')) {
+          if (!state.clearConfirmArmed) {
+            state.clearConfirmArmed = true;
+            renderDownloadsView();
+            setTimeout(() => {
+              state.clearConfirmArmed = false;
+              if (state.view === 'downloads') renderDownloadsView();
+            }, 4000);
+          } else {
+            state.downloads = {};
+            state.clearConfirmArmed = false;
+            writeJSON(LS.downloads, state.downloads);
+            updateNavCounts();
+            renderDownloadsView();
+            showToast('Cleared all offline downloads.');
+          }
+          return;
+        }
+
+        // Open Movie Modal
+        const card = target.closest('[data-open-movie]');
+        if (card) {
+          openMovieModal(card.getAttribute('data-open-movie'), false);
+          return;
+        }
+      });
+
+      // Keyboard open on movie cards & Escape to close modal
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          const open = document.querySelectorAll('.modal-backdrop.open');
+          if (open.length) closeModal(open[open.length - 1].id);
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.hasAttribute('data-open-movie')) {
+          e.preventDefault();
+          openMovieModal(document.activeElement.getAttribute('data-open-movie'), false);
+        }
+      });
+
+      // Sort dropdown inside My Downloads
+      document.addEventListener('change', e => {
+        if (e.target && e.target.id === 'dlSortSelect') {
+          state.downloadsSort = e.target.value;
+          renderDownloadsView();
+        }
+      });
+
+      // Brand click returns Home
+      document.getElementById('brandHome').addEventListener('click', e => {
+        e.preventDefault();
+        state.view = 'home';
+        state.country = 'ALL';
+        state.genre = 'All Genres';
+        state.search = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClearBtn').hidden = true;
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Search drawer interactions
+      const searchDrawer = document.getElementById('searchDrawer');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClearBtn');
+      const searchToggle = document.getElementById('searchToggleBtn');
+
+      searchToggle.addEventListener('click', () => {
+        const opening = !searchDrawer.classList.contains('open');
+        searchDrawer.classList.toggle('open', opening);
+        searchToggle.setAttribute('aria-expanded', String(opening));
+        if (opening) {
+          setTimeout(() => searchInput.focus(), 60);
+        }
+      });
+      document.getElementById('searchCloseBtn').addEventListener('click', () => {
+        searchDrawer.classList.remove('open');
+        searchToggle.setAttribute('aria-expanded', 'false');
+      });
+      searchClear.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClear.hidden = true;
+        renderCurrentView();
+        searchInput.focus();
+      });
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        searchClear.hidden = !state.search.length;
+        if (state.view !== 'home') state.view = 'home';
+        renderCurrentView();
+      });
+
+      // Premium Plan Selector & Flutterwave Link Guard
+      document.querySelectorAll('[data-plan]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPlan = btn.getAttribute('data-plan');
+          document.querySelectorAll('[data-plan]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('selected', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+          const payBtn = document.getElementById('flutterwavePayBtn');
+          payBtn.textContent = state.selectedPlan === 'ng'
+            ? 'Pay Now With Flutterwave (₦1,500 / mo)'
+            : 'Pay Now With Flutterwave ($2 / mo)';
+        });
+      });
+
+      const fwBtn = document.getElementById('flutterwavePayBtn');
+      if (FLUTTERWAVE_LINK && !FLUTTERWAVE_LINK.includes('PASTE YOUR')) {
+        fwBtn.setAttribute('href', FLUTTERWAVE_LINK);
+      }
+      fwBtn.addEventListener('click', e => {
+        const href = fwBtn.getAttribute('href') || '';
+        if (!href || href.includes('PASTE YOUR')) {
+          e.preventDefault();
+          document.getElementById('flutterwaveNotice').classList.add('show');
+          showToast('Add your live Flutterwave link in index.html to accept payments.');
+        }
+      });
+
+      document.getElementById('toggleDemoPremiumBtn').addEventListener('click', () => {
+        const next = !isPremiumActive();
+        state.premium = { active: next, expiresAt: null, source: next ? 'preview' : null };
+        writeJSON(LS.premium, state.premium);
+        syncPremiumUI();
+        renderCurrentView();
+        showToast(next ? 'Premium preview active — ads hidden & Early Access unlocked!' : 'Switched back to Free plan view.');
+      });
+
+      // Invite Friends Modal Handlers
+      document.getElementById('inviteNativeBtn').addEventListener('click', () => handleInviteShare('native'));
+      document.getElementById('inviteWhatsappBtn').addEventListener('click', () => handleInviteShare('whatsapp'));
+      document.getElementById('inviteTiktokBtn').addEventListener('click', () => handleInviteShare('tiktok'));
+      document.getElementById('inviteInstagramBtn').addEventListener('click', () => handleInviteShare('instagram'));
+      document.getElementById('inviteCopyMsgBtn').addEventListener('click', () => handleInviteShare('copyMsg'));
+      document.getElementById('copyRefLinkBtn').addEventListener('click', () => handleInviteShare('copy'));
+
+      document.getElementById('claimRewardBtn').addEventListener('click', () => {
+        if ((state.referral.successfulInvites || 0) < REFERRAL_TARGET || state.referral.rewardClaimed) return;
+        state.referral.rewardClaimed = true;
+        writeJSON(LS.referral, state.referral);
+        state.premium = {
+          active: true,
+          expiresAt: Date.now() + 7 * 86400000,
+          source: 'referral'
+        };
+        writeJSON(LS.premium, state.premium);
+        syncPremiumUI();
+        updateReferralUI();
+        renderCurrentView();
+        showToast('7 Days Premium Free unlocked! Enjoy ad-free Early Access.');
+      });
+
+      // Advertiser Inquiry Form
+      document.getElementById('adInquiryForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const brand = document.getElementById('adBrandInput').value.trim();
+        const email = document.getElementById('adEmailInput').value.trim();
+        const msg = document.getElementById('adMsgInput').value.trim();
+        if (!brand || !email) return;
+        const list = readJSON(LS.adInquiries, []);
+        list.unshift({ brand, email, msg, createdAt: Date.now() });
+        writeJSON(LS.adInquiries, list);
+        e.target.reset();
+        closeModal('adModal');
+        showToast('Ad inquiry saved locally. Connect your email/AdSense script anytime.');
+      });
+
+      // Referral landing welcome banner
+      document.getElementById('dismissRefWelcome').addEventListener('click', () => {
+        document.getElementById('refWelcome').classList.remove('show');
+      });
+
+      // Live online / offline detector
+      function syncOnlineStatus() {
+        document.getElementById('offlineBanner').classList.toggle('show', !navigator.onLine);
+      }
+      window.addEventListener('online', syncOnlineStatus);
+      window.addEventListener('offline', syncOnlineStatus);
+
+      // Handle URL query params (?watch=<id>, ?ref=<code>)
+      function handleUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const ref = params.get('ref');
+          const watch = params.get('watch');
+          if (ref && ref !== state.referral.code) {
+            document.getElementById('refWelcomeText').textContent =
+              `Invited via code ${ref}. Invite 3 friends to unlock 7 Days Premium Free!`;
+            document.getElementById('refWelcome').classList.add('show');
+          }
+          if (watch && MOVIES.some(m => m.id === watch)) {
+            setTimeout(() => openMovieModal(watch, false), 180);
+          }
+        } catch (e) {}
+      }
+
+      // Single-file inline Blob Service Worker for offline shell caching (where supported)
+      function registerInlineOfflineSW() {
+        try {
+          if (!('serviceWorker' in navigator)) return;
+          if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+          const swCode = `
+            const CACHE = 'movieverse-shell-v1';
+            self.addEventListener('install', e => {
+              e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
+              self.skipWaiting();
+            });
+            self.addEventListener('fetch', e => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => caches.match(e.request).then(r => r || caches.match('./')))
+              );
+            });
+          `;
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+        } catch (e) {}
+      }
+
+      // Inline Web App Manifest for home-screen icon & standalone dark launch
+      function registerInlineManifest() {
+        try {
+          const el = document.getElementById('mvManifest');
+          if (!el) return;
+          const iconHref = new URL('/src/assets/images/movieverse_app_icon_1797681183974.jpg', window.location.href).href;
+          const manifest = {
+            name: 'MovieVerse',
+            short_name: 'MovieVerse',
+            description: APP_SLOGAN,
+            start_url: './',
+            display: 'standalone',
+            background_color: '#070709',
+            theme_color: '#070709',
+            icons: [
+              { src: iconHref, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
+            ]
+          };
+          el.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        } catch (e) {}
+      }
+
+      /* -------------------------------------------------------------------
+         BOOT APPLICATION
+         ------------------------------------------------------------------- */
+      syncOnlineStatus();
+      syncPremiumUI();
+      updateNavCounts();
+      updateReferralUI();
+      renderCurrentView();
+      handleUrlParams();
+      registerInlineManifest();
+      registerInlineOfflineSW();
+    })();
+  </script>
+</body>
+</html>

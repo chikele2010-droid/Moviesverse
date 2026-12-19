@@ -1,0 +1,6 @@
+{
+  "name": "MovieVerse",
+  "description": "Moviesverse - Every story. One verse. Global dark-mode movie discovery & offline streaming app featuring 50 films across Nollywood, Hollywood, Bollywood, K-Drama, UK cinema, and Animation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
